@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludimoka Café</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header" id="accueil">
+        <a class="brand" href="#accueil">
+            <span class="brand-mark" aria-hidden="true"></span>
+            Ludimoka
+        </a>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="#accueil" aria-current="page">Accueil</a>
+            <a aria-disabled="true">Notre concept</a>
+            <a aria-disabled="true">Jeux &amp; activités</a>
+            <a href="#evenements">Événements</a>
+            <a aria-disabled="true">Carte &amp; tarifs</a>
+            <a aria-disabled="true">Contact &amp; accès</a>
+        </nav>
+
+        <button class="button button-header" type="button" disabled>Réserver</button>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="titre-accueil">
+            <div class="hero-content">
+                <h1 id="titre-accueil">À vous de jouer !</h1>
+                <div class="hero-intro">
+                    <p>Un lieu pour se retrouver, découvrir de nouveaux jeux et partager un moment convivial.</p>
+                    <button class="button button-hero" type="button" disabled>Réserver une table</button>
+                </div>
+            </div>
+            <img class="hero-photo" src="assets/cafe-jeux.webp" width="1400" height="817"
+                alt="Quatre amis jouent à un jeu de société autour d’une table au café.">
+        </section>
+
+        <section class="events" id="evenements" aria-labelledby="titre-evenements">
+            <h2 id="titre-evenements">Cette semaine au café</h2>
+            <div class="event-grid">
+                <article class="event-card">
+                    <span class="event-day">04</span>
+                    <div>
+                        <h3>Soirée quiz</h3>
+                        <p>Horaire • Infos pratiques</p>
+                    </div>
+                </article>
+                <article class="event-card">
+                    <span class="event-day">11</span>
+                    <div>
+                        <h3>Tournoi de jeux</h3>
+                        <p>Horaire - Infos pratiques</p>
+                    </div>
+                </article>
+            </div>
+            <button class="button button-events" type="button" disabled>Tous les événements</button>
+        </section>
+    </main>
+</body>
+</html>
