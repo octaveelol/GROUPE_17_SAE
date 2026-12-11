@@ -1,63 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ludimoka Café</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accueil · Ludi Moka</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header" id="accueil">
-        <a class="brand" href="#accueil">
-            <span class="brand-mark" aria-hidden="true"></span>
-            Ludimoka
-        </a>
-
-        <nav class="site-nav" aria-label="Navigation principale">
-            <a href="#accueil" aria-current="page">Accueil</a>
-            <a aria-disabled="true">Notre concept</a>
-            <a aria-disabled="true">Jeux &amp; activités</a>
-            <a href="#evenements">Événements</a>
-            <a aria-disabled="true">Carte &amp; tarifs</a>
-            <a aria-disabled="true">Contact &amp; accès</a>
-        </nav>
-
-        <button class="button button-header" type="button" disabled>Réserver</button>
-    </header>
-
-    <main>
-        <section class="hero" aria-labelledby="titre-accueil">
-            <div class="hero-content">
-                <h1 id="titre-accueil">À vous de jouer !</h1>
-                <div class="hero-intro">
-                    <p>Un lieu pour se retrouver, découvrir de nouveaux jeux et partager un moment convivial.</p>
-                    <button class="button button-hero" type="button" disabled>Réserver une table</button>
-                </div>
-            </div>
-            <img class="hero-photo" src="assets/cafe-jeux.webp" width="1400" height="817"
-                alt="Quatre amis jouent à un jeu de société autour d’une table au café.">
-        </section>
-
-        <section class="events" id="evenements" aria-labelledby="titre-evenements">
-            <h2 id="titre-evenements">Cette semaine au café</h2>
-            <div class="event-grid">
-                <article class="event-card">
-                    <span class="event-day">04</span>
-                    <div>
-                        <h3>Soirée quiz</h3>
-                        <p>Horaire • Infos pratiques</p>
-                    </div>
-                </article>
-                <article class="event-card">
-                    <span class="event-day">11</span>
-                    <div>
-                        <h3>Tournoi de jeux</h3>
-                        <p>Horaire - Infos pratiques</p>
-                    </div>
-                </article>
-            </div>
-            <button class="button button-events" type="button" disabled>Tous les événements</button>
-        </section>
-    </main>
+<header>
+  <a class="brand" href="index.html"><img src="assets/maquette/logo.png" alt=""> Ludi Moka</a>
+  <nav aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a>
+<a href="concept.html">Notre concept</a>
+<a href="jeux.html">Jeux &amp; activités</a>
+<a href="evenements.html">Événements</a>
+<a href="carte.html">Carte &amp; tarifs</a>
+<a href="contact.html">Contact &amp; accès</a><a class="button" href="contact.html#reservation">Réserver</a></nav>
+  <details class="mobile"><summary aria-label="Menu de navigation">☰</summary><nav aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a>
+<a href="concept.html">Notre concept</a>
+<a href="jeux.html">Jeux &amp; activités</a>
+<a href="evenements.html">Événements</a>
+<a href="carte.html">Carte &amp; tarifs</a>
+<a href="contact.html">Contact &amp; accès</a><a class="button" href="contact.html#reservation">Réserver</a></nav></details>
+</header>
+<main><section class="hero split"><div><h1>Un café, un jeu, une rencontre.</h1><p>Un lieu pour se retrouver, découvrir de nouveaux jeux et partager un moment convivial.</p><a class="button" href="contact.html#reservation">Réserver une table</a></div><img src="assets/maquette/accueil.png" alt="Des amis jouent autour d’une table au café."></section>
+<section><h2 class="simple">Cette semaine au café</h2><div class="split"><article class="event"><b>04</b><div><h3>Soirée quiz</h3><small>Horaire • Infos pratiques</small></div></article><article class="event"><b>11</b><div><h3>Tournoi de jeux</h3><small>Horaire • Infos pratiques</small></div></article></div><div class="end"><a class="button" href="evenements.html">Tous les événements</a></div></section>
+<section><h2><a href="jeux.html">Nos jeux</a></h2><div class="games preview"><article class="card stratégie"><img src="assets/maquette/monopoly.png" alt=""><h3>Monopoly</h3><small>Stratégie</small></article><article class="card ambiance"><img src="assets/maquette/ludo.png" alt=""><h3>Ludo</h3><small>Ambiance</small></article><article class="card stratégie"><img src="assets/maquette/echecs.png" alt=""><h3>Échecs</h3><small>Stratégie</small></article><article class="card cartes"><img src="assets/maquette/uno.png" alt=""><h3>Uno</h3><small>Cartes</small></article></div></section>
+<section class="split"><div><h2>Nos gagnants de la semaine</h2><div class="winner"><img src="assets/maquette/gagnants.jpg" alt="Les gagnants réunis autour du plateau de jeu."><strong>Bravo à eux !</strong></div></div><div><h2>Notre concept</h2><p>Ludi Moka est un café ludique chaleureux et ouvert à toutes les générations. Entre accompagnement personnalisé, catalogue de jeux varié, événements réguliers et restauration locale, tout est pensé pour jouer et se retrouver simplement.</p><a class="button" href="concept.html">Découvrir le café</a></div></section></main>
+<footer><a href="contact.html#horaires">Horaires</a> • <a href="contact.html#acces">Adresse</a> • <a href="contact.html">Contact</a></footer>
 </body>
 </html>
