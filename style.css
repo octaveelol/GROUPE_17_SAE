@@ -1,3 +1,4 @@
+/* Polices locales */
 @font-face {
   font-family: Fredoka;
   src: url("assets/FredokaOne-Regular.ttf") format("truetype");
@@ -11,15 +12,16 @@
   font-display: swap;
 }
 
+/* Couleurs du site et du thème sombre */
 :root {
   color-scheme: light;
   --fond: #fff;
-  --ink: #333;
+  --texte: #333;
   --texte-secondaire: #5c5c5c;
-  --nav: #172243;
-  --card: #efefef;
-  --berry: #d31468;
-  --berry-survol: #a71052;
+  --bleu-marine: #172243;
+  --fond-carte: #efefef;
+  --rose: #d31468;
+  --rose-survol: #a71052;
   --accent: #f72585;
   --violet: #dcbaf3;
   --texte-violet: #5f0b97;
@@ -37,21 +39,26 @@
   --menu-fond: #99abff;
   --menu-texte: #172243;
   --menu-lien: #fff;
+  --largeur-theme: 66.88px;
+  --hauteur-theme: 26.4px;
+  --soleil: url("assets/maquette/clair-sun.svg");
+  --lune: url("assets/maquette/clair-moon.svg");
+  --date-accueil: transparent;
   --interrupteur: url("assets/maquette/clair-modeclairsombre.svg");
   --selection-theme: url("assets/maquette/clair-selectedbackground.svg");
   font: 16px/1.45 Nunito, "Trebuchet MS", sans-serif;
   background: var(--fond);
-  color: var(--ink);
+  color: var(--texte);
 }
 
 
 :root:has(#theme-sombre:checked) {
   color-scheme: dark;
   --fond: #0d0d0d;
-  --ink: #f5f3fa;
+  --texte: #f5f3fa;
   --texte-secondaire: #c8c2d0;
-  --card: #212431;
-  --berry: #bc145e;
+  --fond-carte: #212431;
+  --rose: #bc145e;
   --accent: #f4529b;
   --violet: #39234e;
   --texte-violet: #f0d9ff;
@@ -69,6 +76,11 @@
   --menu-fond: #303a5e;
   --menu-texte: #fff;
   --menu-lien: #172243;
+  --largeur-theme: 76px;
+  --hauteur-theme: 30px;
+  --soleil: url("assets/maquette/sombre-sun.svg");
+  --lune: url("assets/maquette/sombre-moon.svg");
+  --date-accueil: var(--date);
   --interrupteur: url("assets/maquette/sombre-modeclairsombre.svg");
   --selection-theme: url("assets/maquette/sombre-selectedbackground.svg");
 }
@@ -85,10 +97,11 @@ body {
   flex-direction: column;
 }
 
+/* Navigation et pied de page */
 header, footer {
   margin: 4px 16px;
   border-radius: 12px;
-  background: var(--nav);
+  background: var(--bleu-marine);
   color: #fff;
 }
 
@@ -128,7 +141,7 @@ a {
   color: inherit;
 }
 
-:is(header, footer, h2) a, .bouton {
+header a, footer a, h2 a, .bouton {
   text-decoration: none;
 }
 
@@ -195,7 +208,7 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--berry);
+  background: var(--rose);
   color: white;
   border: 0;
   border-radius: 12px;
@@ -207,14 +220,14 @@ p {
 }
 
 .bouton:hover {
-  background: var(--berry-survol);
+  background: var(--rose-survol);
 }
 
 nav .bouton {
   flex: 0 0 clamp(98px, 13.55vw, 195px);
 }
 
-.deux-colonnes, .grille-tarifs {
+.deux-colonnes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
@@ -240,7 +253,7 @@ nav .bouton {
 }
 
 .encadre, .fiche-jeu {
-  background: var(--card);
+  background: var(--fond-carte);
   border-radius: 16px;
 }
 
@@ -261,7 +274,7 @@ nav .bouton {
   height: 70px;
   border-radius: 10px;
   background: var(--date);
-  color: var(--ink);
+  color: var(--texte);
   font-size: 1.45rem;
 }
 
@@ -309,45 +322,7 @@ dd {
   text-align: right;
 }
 
-/* Accueil */
-.intro {
-  align-items: center;
-  gap: 5%;
-}
-
-.intro h1 {
-  font-size: clamp(2.5rem, 4.55vw, 4rem);
-}
-
-.intro p {
-  max-width: 52ch;
-}
-
-.titre-semaine {
-  font: bold 1.55rem/1.3 Nunito, sans-serif;
-}
-
-.action-semaine {
-  text-align: right;
-  margin-top: 18px;
-}
-
-.action-semaine .bouton {
-  min-width: min(340px, 100%);
-}
-
-.gagnants {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 1.45rem;
-}
-
-.gagnants img {
-  width: 48%;
-}
-
-body:not(.page-index) h1::after {
+.titre-page::after {
   content: "";
   display: block;
   width: min(280px, 100%);
@@ -390,65 +365,50 @@ body:not(.page-index) h1::after {
   border: 0;
 }
 
+/* Le bouton affiche les deux icônes avec le thème actif en violet. */
 .choix-theme {
-  display: flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 66.88px;
-  height: 26.4px;
+  width: var(--largeur-theme);
+  height: var(--hauteur-theme);
   background: var(--interrupteur) center no-repeat;
 }
 
-:root:has(#theme-sombre:checked) .choix-theme {
-  width: 76px;
-  height: 30px;
-}
-
 .choix-theme label {
-  display: grid;
-  place-items: center;
-  width: 50%;
-  height: 32px;
+  display: flex;
+  height: 100%;
+  border-radius: 20px;
   cursor: pointer;
 }
 
-#theme-clair:checked ~ .theme-clair,
-#theme-sombre:checked ~ .theme-sombre {
-  background: var(--selection-theme) center no-repeat;
+.choix-theme label::before,
+.choix-theme label::after {
+  content: "";
+  width: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-#theme-clair:focus-visible ~ .theme-clair,
-#theme-sombre:focus-visible ~ .theme-sombre {
+.choix-theme label::before {
+  background-image: var(--soleil), var(--selection-theme);
+}
+
+.choix-theme label::after {
+  background-image: var(--lune);
+}
+
+#theme-sombre:checked + label::before {
+  background-image: var(--soleil);
+}
+
+#theme-sombre:checked + label::after {
+  background-image: var(--lune), var(--selection-theme);
+}
+
+#theme-sombre:focus-visible + label {
   outline: 3px solid var(--accent);
-  border-radius: 50%;
 }
 
-.icone-sombre,
-:root:has(#theme-sombre:checked) .icone-claire {
-  display: none;
-}
-
-:root:has(#theme-sombre:checked) .icone-sombre {
-  display: block;
-}
-
-.semaine {
-  gap: clamp(14px, 3vw, 42px);
-}
-
-.semaine .evenement b {
-  background: transparent;
-}
-
-:root:has(#theme-sombre:checked) .semaine .evenement b {
-  background: var(--date);
-}
-
-.intro p, .page-index main section:last-child p {
-  color: var(--texte-secondaire);
-}
-
+/* Formulaire partagé entre les pages Contact et Événements */
 .formulaire-reservation {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -469,7 +429,7 @@ body:not(.page-index) h1::after {
   font-weight: 700;
 }
 
-.formulaire-reservation > label:nth-last-of-type(-n + 2) {
+.formulaire-reservation .champ-large {
   grid-column: span 3;
 }
 
@@ -497,7 +457,7 @@ body:not(.page-index) h1::after {
 }
 
 .formulaire-reservation .bouton:hover {
-  background: var(--berry-survol);
+  background: var(--rose-survol);
 }
 
 @media (min-width: 1061px) {
@@ -547,7 +507,7 @@ body:not(.page-index) h1::after {
     flex: none;
     width: 100%;
     margin-top: 12px;
-    background: var(--berry);
+    background: var(--rose);
   }
 
   #navigation .choix-theme {
@@ -576,7 +536,7 @@ body:not(.page-index) h1::after {
     padding-top: 8px;
   }
 
-  .deux-colonnes, .grille-tarifs {
+  .deux-colonnes {
     grid-template-columns: 1fr;
   }
 
@@ -597,59 +557,7 @@ body:not(.page-index) h1::after {
     margin-top: 28px;
   }
 
-  /* Accueil */
-  .intro {
-    gap: 24px;
-  }
-
-  .intro h1 {
-    font-size: 2.125rem;
-    margin-bottom: 12px;
-  }
-
-  .intro p,
-  .page-index main section:last-child p {
-    line-height: 1.2;
-    font-size: .95rem;
-  }
-
-  .intro .bouton-large,
-  .page-index main section:last-child .bouton-large {
-    margin-top: 0;
-  }
-
-  .intro img {
-    aspect-ratio: 358 / 190;
-  }
-
-  .page-index main {
-    padding-bottom: 20px;
-  }
-
-  .page-index h2 {
-    margin-bottom: 12px;
-  }
-
-  .semaine .evenement h3 {
-    margin-bottom: .35em;
-    line-height: 1.2;
-  }
-
-  .titre-gagnants-complet,
-  .masque-mobile {
-    display: none;
-  }
-
-  .gagnants {
-    font-size: 1.15rem;
-  }
-
-  .page-index .fiche-jeu {
-    color: var(--texte-bleu);
-    background: var(--bleu);
-  }
-
-  body:not(.page-index) h1::after {
+  .titre-page::after {
     width: 150px;
     margin-top: 12px;
   }
@@ -659,11 +567,11 @@ body:not(.page-index) h1::after {
   }
 
   .formulaire-reservation > label,
-  .formulaire-reservation > label:nth-last-of-type(2) {
+  .formulaire-reservation .champ-large {
     grid-column: span 1;
   }
 
-  .formulaire-reservation > label:last-of-type {
+  .formulaire-reservation .champ-email {
     grid-column: 1 / -1;
   }
 }

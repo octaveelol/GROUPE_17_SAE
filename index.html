@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Accueil - Ludi Moka</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="accueil.css">
   </head>
   <body class="page-index">
     <header>
@@ -19,18 +20,11 @@
         <a href="pages/evenements/evenements.html">Événements</a>
         <a href="pages/carte/carte.html">Carte &amp; tarifs</a>
         <a href="pages/contact/contact.html">Contact &amp; accès</a>
-        <div class="choix-theme" role="group" aria-label="Thème du site">
-          <input class="texte-accessible" id="theme-clair" type="radio" name="theme" checked>
-          <input class="texte-accessible" id="theme-sombre" type="radio" name="theme">
-          <label for="theme-clair" class="theme-clair" title="Mode clair">
-            <span class="texte-accessible">Mode clair</span>
-            <img class="icone-claire" src="assets/maquette/clair-sun.svg" alt="">
-            <img class="icone-sombre" src="assets/maquette/sombre-sun.svg" alt="">
-          </label>
-          <label for="theme-sombre" class="theme-sombre" title="Mode sombre">
+        <!-- Le thème change quand cette case est cochée. -->
+        <div class="choix-theme">
+          <input class="texte-accessible" id="theme-sombre" type="checkbox">
+          <label for="theme-sombre" title="Changer de thème">
             <span class="texte-accessible">Mode sombre</span>
-            <img class="icone-claire" src="assets/maquette/clair-moon.svg" alt="">
-            <img class="icone-sombre" src="assets/maquette/sombre-moon.svg" alt="">
           </label>
         </div>
         <a class="bouton" href="pages/contact/contact.html#reservation">Réserver</a>
@@ -92,7 +86,7 @@
           </article>
         </div>
       </section>
-      <section class="deux-colonnes">
+      <section class="deux-colonnes presentation-cafe">
         <div>
           <h2>Nos gagnants<span class="titre-gagnants-complet"> de la semaine</span></h2>
           <div class="gagnants">

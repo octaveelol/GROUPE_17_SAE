@@ -42,7 +42,7 @@
 
 .mois {
   flex: 1;
-  background: var(--nav);
+  background: var(--bleu-marine);
   color: white;
   padding: 16px;
   min-height: 285px;

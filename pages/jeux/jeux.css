@@ -92,6 +92,7 @@
   width: 100%;
 }
 
+/* Une carte est masquée si elle ne correspond pas au filtre coché. */
 .ludotheque:has(#filtre-age-6:checked) .fiche-jeu:not([data-age="6"]),
 .ludotheque:has(#filtre-age-10:checked) .fiche-jeu:not([data-age="10"]),
 .ludotheque:has(#filtre-age-16:checked) .fiche-jeu:not([data-age="16"]),

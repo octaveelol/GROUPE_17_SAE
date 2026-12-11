@@ -19,25 +19,18 @@
         <a href="../evenements/evenements.html">Événements</a>
         <a href="../carte/carte.html">Carte &amp; tarifs</a>
         <a href="../contact/contact.html">Contact &amp; accès</a>
-        <div class="choix-theme" role="group" aria-label="Thème du site">
-          <input class="texte-accessible" id="theme-clair" type="radio" name="theme" checked>
-          <input class="texte-accessible" id="theme-sombre" type="radio" name="theme">
-          <label for="theme-clair" class="theme-clair" title="Mode clair">
-            <span class="texte-accessible">Mode clair</span>
-            <img class="icone-claire" src="../../assets/maquette/clair-sun.svg" alt="">
-            <img class="icone-sombre" src="../../assets/maquette/sombre-sun.svg" alt="">
-          </label>
-          <label for="theme-sombre" class="theme-sombre" title="Mode sombre">
+        <!-- Le thème change quand cette case est cochée. -->
+        <div class="choix-theme">
+          <input class="texte-accessible" id="theme-sombre" type="checkbox">
+          <label for="theme-sombre" title="Changer de thème">
             <span class="texte-accessible">Mode sombre</span>
-            <img class="icone-claire" src="../../assets/maquette/clair-moon.svg" alt="">
-            <img class="icone-sombre" src="../../assets/maquette/sombre-moon.svg" alt="">
           </label>
         </div>
         <a class="bouton" href="../contact/contact.html#reservation">Réserver</a>
       </nav>
     </header>
     <main>
-      <h1>Mentions légales</h1>
+      <h1 class="titre-page">Mentions légales</h1>
       <section class="texte-mentions">
         <p><strong>Le site Ludimoka est édité dans le cadre d’un projet pédagogique. Les informations ci-dessous sont fictives.</strong></p>
         <address>
