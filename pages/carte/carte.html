@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carte &amp; tarifs - Ludi Moka</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="carte.css">
+  </head>
+  <body class="page-carte">
+    <header>
+      <a class="lien-accueil" href="../../index.html"><img src="../../assets/maquette/logo.png" alt=""> Ludi Moka</a>
+      <details class="menu-mobile">
+        <summary aria-label="Menu de navigation" aria-controls="navigation">☰</summary>
+      </details>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="../../index.html">Accueil</a>
+        <a href="../concept/concept.html">Notre concept</a>
+        <a href="../jeux/jeux.html">Jeux &amp; activités</a>
+        <a href="../evenements/evenements.html">Événements</a>
+        <a href="carte.html" aria-current="page">Carte &amp; tarifs</a>
+        <a href="../contact/contact.html">Contact &amp; accès</a>
+        <div class="choix-theme" role="group" aria-label="Thème du site">
+          <input class="texte-accessible" id="theme-clair" type="radio" name="theme" checked>
+          <input class="texte-accessible" id="theme-sombre" type="radio" name="theme">
+          <label for="theme-clair" class="theme-clair" title="Mode clair">
+            <span class="texte-accessible">Mode clair</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-sun.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-sun.svg" alt="">
+          </label>
+          <label for="theme-sombre" class="theme-sombre" title="Mode sombre">
+            <span class="texte-accessible">Mode sombre</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-moon.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-moon.svg" alt="">
+          </label>
+        </div>
+        <a class="bouton" href="../contact/contact.html#reservation">Réserver</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Carte et tarifs</h1>
+      <div class="grille-tarifs">
+        <section class="encadre acces-jeux">
+          <h2>Accès jeux</h2>
+          <ul>
+            <li>4 € / personne pour 3 h</li>
+            <li>7 € / forfait journée</li>
+            <li>19,90 € / abonnement mensuel</li>
+          </ul>
+          <small>Consommations et restauration en supplément.</small>
+        </section>
+        <section class="encadre boissons">
+          <h2>Boissons</h2>
+          <ul>
+            <li>Café 2,50 €</li>
+            <li>Thé chaud 3 €</li>
+            <li>Soft 3,50 €</li>
+            <li>Chocolat chaud 4 €</li>
+            <li>Café allongé 3 €</li>
+            <li>Café décaféiné 2,50 €</li>
+            <li>Mocha 3,50 €</li>
+          </ul>
+        </section>
+        <section class="encadre restauration">
+          <h2>Petite restauration</h2>
+          <ul>
+            <li>Cookie 3 €</li>
+            <li>Croque-monsieur 6 €</li>
+            <li>Planche à partager 12 €</li>
+            <li>Pâtisserie du jour 2 €</li>
+          </ul>
+        </section>
+      </div>
+      <a class="bouton bouton-large" href="../contact/contact.html#reservation">Réserver</a>
+    </main>
+    <footer>
+      <div><a href="../contact/contact.html#horaires">Horaires</a> <span aria-hidden="true">•</span> <a href="../contact/contact.html#acces">Adresse</a> <span aria-hidden="true">•</span> <a href="../contact/contact.html">Contact</a></div>
+      <a class="lien-mentions" href="../../pages/mentions/mentions.html">Mentions légales</a>
+    </footer>
+  </body>
+</html>

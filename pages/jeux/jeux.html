@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jeux &amp; activités - Ludi Moka</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="jeux.css">
+  </head>
+  <body class="page-jeux">
+    <header>
+      <a class="lien-accueil" href="../../index.html"><img src="../../assets/maquette/logo.png" alt=""> Ludi Moka</a>
+      <details class="menu-mobile">
+        <summary aria-label="Menu de navigation" aria-controls="navigation">☰</summary>
+      </details>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="../../index.html">Accueil</a>
+        <a href="../concept/concept.html">Notre concept</a>
+        <a href="jeux.html" aria-current="page">Jeux &amp; activités</a>
+        <a href="../evenements/evenements.html">Événements</a>
+        <a href="../carte/carte.html">Carte &amp; tarifs</a>
+        <a href="../contact/contact.html">Contact &amp; accès</a>
+        <div class="choix-theme" role="group" aria-label="Thème du site">
+          <input class="texte-accessible" id="theme-clair" type="radio" name="theme" checked>
+          <input class="texte-accessible" id="theme-sombre" type="radio" name="theme">
+          <label for="theme-clair" class="theme-clair" title="Mode clair">
+            <span class="texte-accessible">Mode clair</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-sun.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-sun.svg" alt="">
+          </label>
+          <label for="theme-sombre" class="theme-sombre" title="Mode sombre">
+            <span class="texte-accessible">Mode sombre</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-moon.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-moon.svg" alt="">
+          </label>
+        </div>
+        <a class="bouton" href="../contact/contact.html#reservation">Réserver</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Jeux et activités</h1>
+      <section class="ludotheque">
+        <h2>Ludothèque · plus de 300 jeux</h2>
+        <form class="filtres" aria-label="Filtres de la ludothèque">
+          <fieldset>
+            <legend>Âge</legend>
+            <div class="options-filtre">
+              <input class="texte-accessible" type="radio" name="age" id="filtre-age-tous" checked>
+              <label for="filtre-age-tous">Tous</label>
+              <input class="texte-accessible" type="radio" name="age" id="filtre-age-6">
+              <label for="filtre-age-6">6+ ans</label>
+              <input class="texte-accessible" type="radio" name="age" id="filtre-age-10">
+              <label for="filtre-age-10">10+ ans</label>
+              <input class="texte-accessible" type="radio" name="age" id="filtre-age-16">
+              <label for="filtre-age-16">16+ ans</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Nombre de joueurs</legend>
+            <div class="options-filtre">
+              <input class="texte-accessible" type="radio" name="joueurs" id="filtre-joueurs-tous" checked>
+              <label for="filtre-joueurs-tous">Tous</label>
+              <input class="texte-accessible" type="radio" name="joueurs" id="filtre-joueurs-1-2">
+              <label for="filtre-joueurs-1-2">1 à 2</label>
+              <input class="texte-accessible" type="radio" name="joueurs" id="filtre-joueurs-2-4">
+              <label for="filtre-joueurs-2-4">2 à 4</label>
+              <input class="texte-accessible" type="radio" name="joueurs" id="filtre-joueurs-6">
+              <label for="filtre-joueurs-6">6+</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Durée</legend>
+            <div class="options-filtre">
+              <input class="texte-accessible" type="radio" name="duree" id="filtre-duree-toutes" checked>
+              <label for="filtre-duree-toutes">Toutes</label>
+              <input class="texte-accessible" type="radio" name="duree" id="filtre-duree-courte">
+              <label for="filtre-duree-courte">&lt; 30 min</label>
+              <input class="texte-accessible" type="radio" name="duree" id="filtre-duree-moyenne">
+              <label for="filtre-duree-moyenne">30–60 min</label>
+              <input class="texte-accessible" type="radio" name="duree" id="filtre-duree-longue">
+              <label for="filtre-duree-longue">+ 60 min</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Difficulté</legend>
+            <div class="options-filtre">
+              <input class="texte-accessible" type="radio" name="difficulte" id="filtre-difficulte-tous" checked>
+              <label for="filtre-difficulte-tous">Tous</label>
+              <input class="texte-accessible" type="radio" name="difficulte" id="filtre-difficulte-facile">
+              <label for="filtre-difficulte-facile">Facile</label>
+              <input class="texte-accessible" type="radio" name="difficulte" id="filtre-difficulte-moyen">
+              <label for="filtre-difficulte-moyen">Moyen</label>
+              <input class="texte-accessible" type="radio" name="difficulte" id="filtre-difficulte-expert">
+              <label for="filtre-difficulte-expert">Expert</label>
+            </div>
+          </fieldset>
+          <button type="reset" class="reinitialiser">Réinitialiser les filtres</button>
+        </form>
+        <div class="grille-jeux">
+          <article class="fiche-jeu" data-age="10" data-joueurs="2-4 6" data-duree="longue" data-difficulte="moyen">
+            <img src="../../assets/maquette/monopoly.png" alt="">
+            <h3>Monopoly</h3>
+            <small>Stratégie • 60 min et +</small>
+          </article>
+          <article class="fiche-jeu" data-age="6" data-joueurs="2-4" data-duree="moyenne" data-difficulte="facile">
+            <img src="../../assets/maquette/ludo.png" alt="">
+            <h3>Ludo</h3>
+            <small>Ambiance • 30–60 min</small>
+          </article>
+          <article class="fiche-jeu" data-age="6" data-joueurs="1-2" data-duree="moyenne" data-difficulte="expert">
+            <img src="../../assets/maquette/echecs.png" alt="">
+            <h3>Échecs</h3>
+            <small>Stratégie • 30–60 min</small>
+          </article>
+          <article class="fiche-jeu" data-age="6" data-joueurs="1-2 2-4 6" data-duree="courte" data-difficulte="facile">
+            <img src="../../assets/maquette/uno.png" alt="">
+            <h3>Uno</h3>
+            <small>Cartes • moins de 30 min</small>
+          </article>
+          <article class="fiche-jeu" data-age="10" data-joueurs="2-4 6" data-duree="moyenne" data-difficulte="moyen">
+            <img src="../../assets/maquette/echecs.png" alt="">
+            <h3>King of Tokyo</h3>
+            <small>Ambiance • 30–60 min</small>
+          </article>
+          <article class="fiche-jeu" data-age="6" data-joueurs="1-2 2-4" data-duree="moyenne" data-difficulte="moyen">
+            <img src="../../assets/maquette/uno.png" alt="">
+            <h3>Carcassonne</h3>
+            <small>Stratégie • 30–60 min</small>
+          </article>
+          <p class="resultat-jeux">Jeux affichés <span aria-hidden="true">·</span> </p>
+        </div>
+        <p class="conseil-jeux">Des animateurs sont présents pour conseiller les clients, expliquer les règles et faciliter les rencontres.</p>
+        <a class="bouton" href="../contact/contact.html#reservation">Réserver</a>
+      </section>
+    </main>
+    <footer>
+      <div><a href="../contact/contact.html#horaires">Horaires</a> <span aria-hidden="true">•</span> <a href="../contact/contact.html#acces">Adresse</a> <span aria-hidden="true">•</span> <a href="../contact/contact.html">Contact</a></div>
+      <a class="lien-mentions" href="../../pages/mentions/mentions.html">Mentions légales</a>
+    </footer>
+  </body>
+</html>

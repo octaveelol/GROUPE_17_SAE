@@ -1,0 +1,57 @@
+.grille-tarifs {
+  grid-template-areas: "acces restauration" "boissons restauration";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(24px, 4vw, 58px);
+  margin: clamp(24px, 5vw, 72px) 0 24px;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+}
+
+.grille-tarifs > section {
+  margin: 0;
+  padding: 18px 16px;
+  background: var(--violet);
+  color: var(--texte-violet);
+}
+
+.grille-tarifs h2 {
+  margin-bottom: 3px;
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+}
+
+.grille-tarifs ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.grille-tarifs small {
+  display: block;
+  margin-top: 10px;
+}
+
+.acces-jeux { grid-area: acces; }
+.boissons { grid-area: boissons; }
+
+.boissons ul {
+  columns: 2;
+}
+
+.grille-tarifs .restauration {
+  grid-area: restauration;
+  background: var(--bleu);
+  color: var(--texte-bleu);
+}
+
+@media (max-width: 650px) {
+  .grille-tarifs {
+    grid-template-columns: 1fr;
+    grid-template-areas: "acces" "boissons" "restauration";
+    gap: 15px;
+  }
+}
+
+@media (max-width: 375px) {
+  .boissons ul {
+    columns: 1;
+  }
+}

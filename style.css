@@ -3,106 +3,667 @@
   src: url("assets/FredokaOne-Regular.ttf") format("truetype");
   font-display: swap;
 }
+
+@font-face {
+  font-family: Nunito;
+  src: url("assets/Nunito.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: dark;
-  --ink: #f5f3fa;
+  color-scheme: light;
+  --fond: #fff;
+  --ink: #333;
+  --texte-secondaire: #5c5c5c;
   --nav: #172243;
-  --card: #202431;
-  --berry: #bc145e;
+  --card: #efefef;
+  --berry: #d31468;
+  --berry-survol: #a71052;
+  --accent: #f72585;
+  --violet: #dcbaf3;
+  --texte-violet: #5f0b97;
+  --date: #e9dbf3;
+  --bleu: #99abff;
+  --texte-bleu: #122b76;
+  --bleu-pale: #eef2ff;
+  --filtre: #d7dfff;
+  --filtre-actif: #fff;
+  --jour-actif: #4361ee;
+  --formulaire: #fad0e3;
+  --champ: #fff9fc;
+  --bord-champ: #a37791;
+  --bouton-formulaire: #172243;
+  --menu-fond: #99abff;
+  --menu-texte: #172243;
+  --menu-lien: #fff;
+  --interrupteur: url("assets/maquette/clair-modeclairsombre.svg");
+  --selection-theme: url("assets/maquette/clair-selectedbackground.svg");
   font: 16px/1.45 Nunito, "Trebuchet MS", sans-serif;
-  background: #0d0d0d;
+  background: var(--fond);
   color: var(--ink);
 }
-* { box-sizing: border-box; }
-body { margin: auto; max-width: 1440px; }
-header, footer { margin: 4px 16px; padding: 10px 20px; border-radius: 12px; background: var(--nav); }
-header, nav, .brand { display: flex; align-items: center; gap: 16px; }
-header { position: relative; z-index: 1; justify-content: space-between; min-height: 76px; }
-.brand { font: 24px Fredoka, sans-serif; gap: 5px; white-space: nowrap; }
-.brand img { width: 52px; height: 52px; }
-nav { width: 80%; justify-content: space-between; }
-a { color: inherit; }
-header a, footer a, h2 a, .button { text-decoration: none; }
-a:hover { text-decoration: underline; }
-nav a { font-size: .94rem; }
-[aria-current], .button, h1, h2 { font-family: Fredoka, sans-serif; font-weight: normal; }
-:focus-visible { outline: 3px solid #ffc8df; outline-offset: 3px; }
-.mobile { display: none; }
-main { margin: 0 auto; padding: clamp(24px, 3.5vw, 52px) clamp(16px, 4.2vw, 60px) 60px; }
-section + section, main > .split + section { margin-top: 44px; }
-h1, h2, h3, p { margin: 0 0 .65em; }
-h1 { font-size: clamp(2.25rem, 3.8vw, 3rem); line-height: 1.18; }
-h2 { font-size: clamp(1.65rem, 2.8vw, 2.35rem); line-height: 1.2; }
-h3 { font-size: 1.16rem; }
-p { max-width: 65ch; }
-.button { display: inline-flex; align-items: center; justify-content: center; background: var(--berry); color: white; border: 0; border-radius: 12px; padding: 12px 24px; min-height: 44px; cursor: pointer; font-size: 1rem; text-align: center; }
-.button:hover { background: #a71052; }
-nav .button { width: 15%; }
-.split, .prices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
-.split > section, .prices > section { margin: 0; }
-.hero { align-items: center; gap: 5%; }
-.hero h1 { font-size: clamp(2.5rem,4.55vw,4rem); }
-.hero p { max-width: 52ch; }
-.hero .button, main section > .button, .split > div > .button { min-width: min(100%, 300px); margin-top: 12px; }
-.hero > img, .split > img, .winner img { width: 100%; aspect-ratio: 1.72; object-fit: cover; border-radius: 18px; }
-.simple { font: bold 1.55rem/1.3 Nunito,sans-serif; }
-.event, .panel, form, .card, .tags li { border-radius: 16px; }
-.event { display: flex; align-items: center; gap: 14px; background: #392348; padding: 12px; }
-.event b { display: grid; place-items: center; min-width: 64px; height: 70px; border-radius: 10px; background: #51365f; font-size: 1.45rem; }
-.end { text-align: right; margin-top: 18px; }
-.end .button { min-width: min(340px,100%); }
-.games { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
-.card, .panel { background: var(--card); padding: 12px; }
-.card img { width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: 14px; }
-.card h3 { margin: 4px 4px 0; }
-.card small { margin-left: 4px; }
-.winner { display: flex; align-items: center; gap: 24px; font-size: 1.45rem; }
-.winner img { width: 48%; }
-.panel, form { padding: clamp(18px,2.4vw,36px); }
-.tags, .events { display: flex; gap: 12px; flex-wrap: wrap; }
-.tags { padding: 0; list-style: none; }
-.tags li { background: var(--card); padding: 12px 18px; }
-.events > * { flex: 1 1 220px; }
-.events + p { margin-top: 18px; }
-fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
-legend { font-size: 1.3rem; font-weight: bold; margin-bottom: 12px; }
-fieldset label { cursor: pointer; padding: 6px; display: inline-block; }
-fieldset input:checked + label { text-decoration: underline; font-weight: bold; }
-fieldset .games { margin-top: 18px; }
-#filtre-1:checked ~ .games article:not(.ambiance),
-#filtre-2:checked ~ .games article:not(.stratégie),
-#filtre-3:checked ~ .games article:not(.cartes) { display: none; }
-dl { margin: 0; }
-dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #404453; }
-dd { margin: 0; text-align: right; }
-.calendar { display: grid; grid-template-columns: repeat(7,1fr); text-align: center; gap: 4px; }
-.calendar > * { padding-block: 8px; }
-.calendar a { background: var(--berry); border-radius: 8px; }
-form { background: #302333; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-form p, form button, form small { grid-column: 1/-1; }
-form label { display: grid; gap: 5px; }
-form input { background: #211823; color: white; border: 1px solid #92778e; border-radius: 10px; padding: 12px; width: 100%; font: inherit; }
-footer { margin-bottom: 18px; padding: 24px; }
-@media (max-width: 960px) {
-  header > nav { display: none; }
-  .mobile { display: block; }
-  summary { cursor: pointer; list-style: none; padding: 4px 10px; font-size: 1.5rem; }
-  .mobile nav { position: absolute; top: 100%; right: 0; width: min(340px,100%); background: var(--nav); align-items: stretch; flex-direction: column; padding: 16px; border-radius: 12px; gap: 3px; }
-  .mobile nav a { padding: 10px; }
-  .mobile .button { width: 100%; }
+
+
+:root:has(#theme-sombre:checked) {
+  color-scheme: dark;
+  --fond: #0d0d0d;
+  --ink: #f5f3fa;
+  --texte-secondaire: #c8c2d0;
+  --card: #212431;
+  --berry: #bc145e;
+  --accent: #f4529b;
+  --violet: #39234e;
+  --texte-violet: #f0d9ff;
+  --date: #503563;
+  --bleu: #303a5e;
+  --texte-bleu: #e1e8ff;
+  --bleu-pale: #172243;
+  --filtre: #303a5e;
+  --filtre-actif: #51365f;
+  --jour-actif: #4361ee;
+  --formulaire: #302333;
+  --champ: #211823;
+  --bord-champ: #92778e;
+  --bouton-formulaire: #303a5e;
+  --menu-fond: #303a5e;
+  --menu-texte: #fff;
+  --menu-lien: #172243;
+  --interrupteur: url("assets/maquette/sombre-modeclairsombre.svg");
+  --selection-theme: url("assets/maquette/sombre-selectedbackground.svg");
 }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: auto;
+  max-width: 1440px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header, footer {
+  margin: 4px 16px;
+  border-radius: 12px;
+  background: var(--nav);
+  color: #fff;
+}
+
+header, nav, .lien-accueil {
+  display: flex;
+  align-items: center;
+}
+
+header, nav {
+  gap: 16px;
+  justify-content: space-between;
+}
+
+header {
+  position: relative;
+  z-index: 1;
+  min-height: 76px;
+  padding: 10px 20px;
+}
+
+.lien-accueil {
+  font: 24px Fredoka, sans-serif;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.lien-accueil img {
+  width: 52px;
+  aspect-ratio: 1;
+}
+
+nav {
+  width: 79%;
+}
+
+a {
+  color: inherit;
+}
+
+:is(header, footer, h2) a, .bouton {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+nav a {
+  font-size: .94rem;
+}
+
+[aria-current], .bouton, h1, h2 {
+  font-family: Fredoka, sans-serif;
+  font-weight: normal;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.menu-mobile {
+  display: none;
+}
+
+footer {
+  margin-bottom: 18px;
+  min-height: 90px;
+  padding: 16px 14px;
+}
+
+main {
+  flex: 1;
+  padding: clamp(24px, 3.5vw, 52px) clamp(16px, 4.2vw, 60px) 60px;
+}
+
+section + section, .deux-colonnes + section {
+  margin-top: 44px;
+}
+
+h1, h2, h3, p {
+  margin: 0 0 .65em;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 3.8vw, 3rem);
+  line-height: 1.18;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.16rem;
+}
+
+p {
+  max-width: 65ch;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--berry);
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 24px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.bouton:hover {
+  background: var(--berry-survol);
+}
+
+nav .bouton {
+  flex: 0 0 clamp(98px, 13.55vw, 195px);
+}
+
+.deux-colonnes, .grille-tarifs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.deux-colonnes > section {
+  margin-top: 0;
+}
+
+.bouton-large {
+  min-width: min(100%, 300px);
+  margin-top: 12px;
+}
+
+.deux-colonnes > img, .gagnants img {
+  aspect-ratio: 1.72;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.deux-colonnes > img {
+  width: 100%;
+}
+
+.encadre, .fiche-jeu {
+  background: var(--card);
+  border-radius: 16px;
+}
+
+.evenement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--violet);
+  color: var(--texte-violet);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.evenement b {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 70px;
+  border-radius: 10px;
+  background: var(--date);
+  color: var(--ink);
+  font-size: 1.45rem;
+}
+
+.grille-jeux {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fiche-jeu {
+  padding: 12px;
+}
+
+.fiche-jeu img {
+  width: 100%;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.fiche-jeu h3 {
+  margin: 4px 4px 0;
+}
+
+.fiche-jeu small {
+  margin-left: 4px;
+}
+
+.encadre {
+  padding: clamp(18px, 2.4vw, 36px);
+}
+
+dl, dd {
+  margin: 0;
+}
+
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+dd {
+  text-align: right;
+}
+
+/* Accueil */
+.intro {
+  align-items: center;
+  gap: 5%;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 4.55vw, 4rem);
+}
+
+.intro p {
+  max-width: 52ch;
+}
+
+.titre-semaine {
+  font: bold 1.55rem/1.3 Nunito, sans-serif;
+}
+
+.action-semaine {
+  text-align: right;
+  margin-top: 18px;
+}
+
+.action-semaine .bouton {
+  min-width: min(340px, 100%);
+}
+
+.gagnants {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 1.45rem;
+}
+
+.gagnants img {
+  width: 48%;
+}
+
+body:not(.page-index) h1::after {
+  content: "";
+  display: block;
+  width: min(280px, 100%);
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.lien-mentions {
+  display: inline-block;
+  margin-top: 4px;
+  color: #cdccde;
+  font-size: .875rem;
+}
+
+.texte-mentions {
+  margin: 36px 10px 0;
+  font-size: 1.15rem;
+}
+
+.texte-mentions p {
+  max-width: 105ch;
+}
+
+.texte-mentions address {
+  margin-bottom: 16px;
+  font-style: normal;
+}
+
+.texte-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.choix-theme {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 66.88px;
+  height: 26.4px;
+  background: var(--interrupteur) center no-repeat;
+}
+
+:root:has(#theme-sombre:checked) .choix-theme {
+  width: 76px;
+  height: 30px;
+}
+
+.choix-theme label {
+  display: grid;
+  place-items: center;
+  width: 50%;
+  height: 32px;
+  cursor: pointer;
+}
+
+#theme-clair:checked ~ .theme-clair,
+#theme-sombre:checked ~ .theme-sombre {
+  background: var(--selection-theme) center no-repeat;
+}
+
+#theme-clair:focus-visible ~ .theme-clair,
+#theme-sombre:focus-visible ~ .theme-sombre {
+  outline: 3px solid var(--accent);
+  border-radius: 50%;
+}
+
+.icone-sombre,
+:root:has(#theme-sombre:checked) .icone-claire {
+  display: none;
+}
+
+:root:has(#theme-sombre:checked) .icone-sombre {
+  display: block;
+}
+
+.semaine {
+  gap: clamp(14px, 3vw, 42px);
+}
+
+.semaine .evenement b {
+  background: transparent;
+}
+
+:root:has(#theme-sombre:checked) .semaine .evenement b {
+  background: var(--date);
+}
+
+.intro p, .page-index main section:last-child p {
+  color: var(--texte-secondaire);
+}
+
+.formulaire-reservation {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.formulaire-reservation > * {
+  grid-column: 1 / -1;
+}
+
+.formulaire-reservation > label {
+  grid-column: span 2;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.formulaire-reservation > label:nth-last-of-type(-n + 2) {
+  grid-column: span 3;
+}
+
+.formulaire-reservation input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--bord-champ);
+  border-radius: 10px;
+  color: inherit;
+  background: var(--champ);
+  font: inherit;
+  font-weight: 400;
+}
+
+.formulaire-reservation h3,
+.formulaire-reservation p {
+  max-width: none;
+  margin-bottom: 2px;
+}
+
+.formulaire-reservation .bouton {
+  background: var(--bouton-formulaire);
+}
+
+.formulaire-reservation .bouton:hover {
+  background: var(--berry-survol);
+}
+
+@media (min-width: 1061px) {
+  :root:has(#theme-sombre:checked) .choix-theme {
+    order: 1;
+  }
+}
+
+@media (max-width: 1060px) {
+  .menu-mobile {
+    display: block;
+  }
+
+  .menu-mobile summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 4px 10px;
+    font-size: 1.5rem;
+  }
+
+  .menu-mobile:not([open]) + nav {
+    display: none;
+  }
+
+  header nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(260px, 100%);
+    background: var(--menu-fond);
+    color: var(--menu-texte);
+    align-items: stretch;
+    flex-direction: column;
+    padding: 16px;
+    border-radius: 12px;
+    gap: 3px;
+  }
+
+  #navigation a {
+    padding: 8px 12px;
+    background: var(--menu-lien);
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  #navigation .bouton {
+    flex: none;
+    width: 100%;
+    margin-top: 12px;
+    background: var(--berry);
+  }
+
+  #navigation .choix-theme {
+    order: -1;
+    align-self: flex-end;
+    margin-bottom: 8px;
+  }
+}
+
 @media (max-width: 650px) {
-  header { min-height: 58px; margin: 16px; padding: 4px 12px 4px 4px; }
-  .brand img { width: 48px; height: 48px; }
-  main { padding-top: 8px; }
-  .split, .prices, form { grid-template-columns: 1fr; }
-  .hero { gap: 24px; }
-  .hero h1 { font-size: 2.25rem; }
-  .button, .hero .button { width: 100%; }
-  .games { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-  .preview .card:nth-child(2), .preview .card:nth-child(3) { display: none; }
-  .card img { aspect-ratio: 1.36; }
-  section + section { margin-top: 28px; }
-  .event { min-height: 94px; }
-  .winner { font-size: 1.15rem; }
+  header {
+    min-height: 58px;
+    margin: 16px;
+    padding: 4px 12px 4px 4px;
+  }
+
+  .lien-accueil {
+    font-size: 1.125rem;
+  }
+
+  .lien-accueil img {
+    width: 44px;
+  }
+
+  main {
+    padding-top: 8px;
+  }
+
+  .deux-colonnes, .grille-tarifs {
+    grid-template-columns: 1fr;
+  }
+
+  .bouton {
+    width: 100%;
+  }
+
+  .grille-jeux {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fiche-jeu img {
+    aspect-ratio: 1.36;
+  }
+
+  section + section {
+    margin-top: 28px;
+  }
+
+  /* Accueil */
+  .intro {
+    gap: 24px;
+  }
+
+  .intro h1 {
+    font-size: 2.125rem;
+    margin-bottom: 12px;
+  }
+
+  .intro p,
+  .page-index main section:last-child p {
+    line-height: 1.2;
+    font-size: .95rem;
+  }
+
+  .intro .bouton-large,
+  .page-index main section:last-child .bouton-large {
+    margin-top: 0;
+  }
+
+  .intro img {
+    aspect-ratio: 358 / 190;
+  }
+
+  .page-index main {
+    padding-bottom: 20px;
+  }
+
+  .page-index h2 {
+    margin-bottom: 12px;
+  }
+
+  .semaine .evenement h3 {
+    margin-bottom: .35em;
+    line-height: 1.2;
+  }
+
+  .titre-gagnants-complet,
+  .masque-mobile {
+    display: none;
+  }
+
+  .gagnants {
+    font-size: 1.15rem;
+  }
+
+  .page-index .fiche-jeu {
+    color: var(--texte-bleu);
+    background: var(--bleu);
+  }
+
+  body:not(.page-index) h1::after {
+    width: 150px;
+    margin-top: 12px;
+  }
+
+  .formulaire-reservation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formulaire-reservation > label,
+  .formulaire-reservation > label:nth-last-of-type(2) {
+    grid-column: span 1;
+  }
+
+  .formulaire-reservation > label:last-of-type {
+    grid-column: 1 / -1;
+  }
 }

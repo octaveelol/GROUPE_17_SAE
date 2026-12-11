@@ -1,0 +1,112 @@
+.programme-semaine h2 {
+  margin-bottom: 4px;
+}
+
+.programme-semaine p {
+  max-width: none;
+}
+
+.programme-semaine dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px clamp(16px, 4vw, 60px);
+}
+
+.programme-semaine dl > div {
+  display: block;
+  min-height: 124px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bleu);
+  color: var(--texte-bleu);
+}
+
+.programme-semaine dt {
+  margin-bottom: 6px;
+  font: 1.25rem Fredoka, sans-serif;
+}
+
+.programme-semaine dd {
+  text-align: left;
+}
+
+.choix-date {
+  gap: 24px clamp(24px, 4vw, 58px);
+  margin-top: 30px;
+}
+
+.choix-date > section {
+  display: flex;
+  flex-direction: column;
+}
+
+.mois {
+  flex: 1;
+  background: var(--nav);
+  color: white;
+  padding: 16px;
+  min-height: 285px;
+}
+
+.calendrier {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  font-size: .875rem;
+  font-weight: 800;
+}
+
+.calendrier > * {
+  padding: 5px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.calendrier span:not(:empty) {
+  background: var(--bleu);
+  color: var(--texte-bleu);
+}
+
+.calendrier a, .calendrier span.jour-marque {
+  background: var(--jour-actif);
+  color: white;
+}
+
+.liste-evenements {
+  display: grid;
+  gap: 12px;
+}
+
+.page-evenements .formulaire-reservation {
+  border-radius: 16px;
+  background: var(--formulaire);
+  padding: clamp(16px, 2.4vw, 28px);
+}
+
+.reservation-contact {
+  margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .programme-semaine {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .programme-semaine p {
+    order: -1;
+  }
+
+  .programme-semaine dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+
+  .programme-semaine dl > div {
+    padding: 13px 9px;
+  }
+
+  .choix-date + section {
+    margin-top: 28px;
+  }
+}

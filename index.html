@@ -1,31 +1,115 @@
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accueil · Ludi Moka</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <a class="brand" href="index.html"><img src="assets/maquette/logo.png" alt=""> Ludi Moka</a>
-  <nav aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a>
-<a href="concept.html">Notre concept</a>
-<a href="jeux.html">Jeux &amp; activités</a>
-<a href="evenements.html">Événements</a>
-<a href="carte.html">Carte &amp; tarifs</a>
-<a href="contact.html">Contact &amp; accès</a><a class="button" href="contact.html#reservation">Réserver</a></nav>
-  <details class="mobile"><summary aria-label="Menu de navigation">☰</summary><nav aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a>
-<a href="concept.html">Notre concept</a>
-<a href="jeux.html">Jeux &amp; activités</a>
-<a href="evenements.html">Événements</a>
-<a href="carte.html">Carte &amp; tarifs</a>
-<a href="contact.html">Contact &amp; accès</a><a class="button" href="contact.html#reservation">Réserver</a></nav></details>
-</header>
-<main><section class="hero split"><div><h1>Un café, un jeu, une rencontre.</h1><p>Un lieu pour se retrouver, découvrir de nouveaux jeux et partager un moment convivial.</p><a class="button" href="contact.html#reservation">Réserver une table</a></div><img src="assets/maquette/accueil.png" alt="Des amis jouent autour d’une table au café."></section>
-<section><h2 class="simple">Cette semaine au café</h2><div class="split"><article class="event"><b>04</b><div><h3>Soirée quiz</h3><small>Horaire • Infos pratiques</small></div></article><article class="event"><b>11</b><div><h3>Tournoi de jeux</h3><small>Horaire • Infos pratiques</small></div></article></div><div class="end"><a class="button" href="evenements.html">Tous les événements</a></div></section>
-<section><h2><a href="jeux.html">Nos jeux</a></h2><div class="games preview"><article class="card stratégie"><img src="assets/maquette/monopoly.png" alt=""><h3>Monopoly</h3><small>Stratégie</small></article><article class="card ambiance"><img src="assets/maquette/ludo.png" alt=""><h3>Ludo</h3><small>Ambiance</small></article><article class="card stratégie"><img src="assets/maquette/echecs.png" alt=""><h3>Échecs</h3><small>Stratégie</small></article><article class="card cartes"><img src="assets/maquette/uno.png" alt=""><h3>Uno</h3><small>Cartes</small></article></div></section>
-<section class="split"><div><h2>Nos gagnants de la semaine</h2><div class="winner"><img src="assets/maquette/gagnants.jpg" alt="Les gagnants réunis autour du plateau de jeu."><strong>Bravo à eux !</strong></div></div><div><h2>Notre concept</h2><p>Ludi Moka est un café ludique chaleureux et ouvert à toutes les générations. Entre accompagnement personnalisé, catalogue de jeux varié, événements réguliers et restauration locale, tout est pensé pour jouer et se retrouver simplement.</p><a class="button" href="concept.html">Découvrir le café</a></div></section></main>
-<footer><a href="contact.html#horaires">Horaires</a> • <a href="contact.html#acces">Adresse</a> • <a href="contact.html">Contact</a></footer>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil - Ludi Moka</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="page-index">
+    <header>
+      <a class="lien-accueil" href="index.html"><img src="assets/maquette/logo.png" alt=""> Ludi Moka</a>
+      <details class="menu-mobile">
+        <summary aria-label="Menu de navigation" aria-controls="navigation">☰</summary>
+      </details>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="pages/concept/concept.html">Notre concept</a>
+        <a href="pages/jeux/jeux.html">Jeux &amp; activités</a>
+        <a href="pages/evenements/evenements.html">Événements</a>
+        <a href="pages/carte/carte.html">Carte &amp; tarifs</a>
+        <a href="pages/contact/contact.html">Contact &amp; accès</a>
+        <div class="choix-theme" role="group" aria-label="Thème du site">
+          <input class="texte-accessible" id="theme-clair" type="radio" name="theme" checked>
+          <input class="texte-accessible" id="theme-sombre" type="radio" name="theme">
+          <label for="theme-clair" class="theme-clair" title="Mode clair">
+            <span class="texte-accessible">Mode clair</span>
+            <img class="icone-claire" src="assets/maquette/clair-sun.svg" alt="">
+            <img class="icone-sombre" src="assets/maquette/sombre-sun.svg" alt="">
+          </label>
+          <label for="theme-sombre" class="theme-sombre" title="Mode sombre">
+            <span class="texte-accessible">Mode sombre</span>
+            <img class="icone-claire" src="assets/maquette/clair-moon.svg" alt="">
+            <img class="icone-sombre" src="assets/maquette/sombre-moon.svg" alt="">
+          </label>
+        </div>
+        <a class="bouton" href="pages/contact/contact.html#reservation">Réserver</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro deux-colonnes">
+        <div>
+          <h1>Un café, un jeu, une rencontre.</h1>
+          <p>Un lieu chaleureux pour se retrouver, découvrir des jeux de société et partager de bons moments loin des écrans.</p>
+          <a class="bouton bouton-large" href="pages/contact/contact.html#reservation">Réserver une table</a>
+        </div>
+        <img src="assets/maquette/accueil.png" alt="Des amis jouent autour d’une table au café.">
+      </section>
+      <section>
+        <h2 class="titre-semaine">Cette semaine au café</h2>
+        <div class="deux-colonnes semaine">
+          <article class="evenement">
+            <b>04</b>
+            <div>
+              <h3>Quiz et blind test</h3>
+              <small>Tous les jeudis</small>
+            </div>
+          </article>
+          <article class="evenement">
+            <b>11</b>
+            <div>
+              <h3>Tournois et soirées thématiques</h3>
+              <small>Tous les samedis</small>
+            </div>
+          </article>
+        </div>
+        <div class="action-semaine">
+          <a class="bouton" href="pages/evenements/evenements.html">Tous les événements</a>
+        </div>
+      </section>
+      <section>
+        <h2><a href="pages/jeux/jeux.html">Nos jeux</a></h2>
+        <div class="grille-jeux">
+          <article class="fiche-jeu">
+            <img src="assets/maquette/monopoly.png" alt="">
+            <h3>Monopoly</h3>
+            <small>Stratégie</small>
+          </article>
+          <article class="fiche-jeu masque-mobile">
+            <img src="assets/maquette/ludo.png" alt="">
+            <h3>Ludo</h3>
+            <small>Ambiance</small>
+          </article>
+          <article class="fiche-jeu masque-mobile">
+            <img src="assets/maquette/echecs.png" alt="">
+            <h3>Échecs</h3>
+            <small>Stratégie</small>
+          </article>
+          <article class="fiche-jeu">
+            <img src="assets/maquette/uno.png" alt="">
+            <h3>Uno</h3>
+            <small>Cartes</small>
+          </article>
+        </div>
+      </section>
+      <section class="deux-colonnes">
+        <div>
+          <h2>Nos gagnants<span class="titre-gagnants-complet"> de la semaine</span></h2>
+          <div class="gagnants">
+            <img src="assets/maquette/gagnants.jpg" alt="Les gagnants réunis autour du plateau de jeu.">
+            <strong>Bravo à eux !</strong>
+          </div>
+        </div>
+        <div>
+          <h2>Notre concept</h2>
+          <p>Ludimoka est un café ludique chaleureux et accessible à tous. Découvrez des jeux variés, des événements réguliers et une restauration privilégiant les produits locaux.</p>
+          <a class="bouton bouton-large" href="pages/concept/concept.html">Découvrir le café</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div><a href="pages/contact/contact.html#horaires">Horaires</a> <span aria-hidden="true">•</span> <a href="pages/contact/contact.html#acces">Adresse</a> <span aria-hidden="true">•</span> <a href="pages/contact/contact.html">Contact</a></div>
+      <a class="lien-mentions" href="pages/mentions/mentions.html">Mentions légales</a>
+    </footer>
+  </body>
 </html>

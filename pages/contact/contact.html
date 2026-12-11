@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact &amp; accès - Ludi Moka</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="contact.css">
+  </head>
+  <body class="page-contact">
+    <header>
+      <a class="lien-accueil" href="../../index.html"><img src="../../assets/maquette/logo.png" alt=""> Ludi Moka</a>
+      <details class="menu-mobile">
+        <summary aria-label="Menu de navigation" aria-controls="navigation">☰</summary>
+      </details>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="../../index.html">Accueil</a>
+        <a href="../concept/concept.html">Notre concept</a>
+        <a href="../jeux/jeux.html">Jeux &amp; activités</a>
+        <a href="../evenements/evenements.html">Événements</a>
+        <a href="../carte/carte.html">Carte &amp; tarifs</a>
+        <a href="contact.html" aria-current="page">Contact &amp; accès</a>
+        <div class="choix-theme" role="group" aria-label="Thème du site">
+          <input class="texte-accessible" id="theme-clair" type="radio" name="theme" checked>
+          <input class="texte-accessible" id="theme-sombre" type="radio" name="theme">
+          <label for="theme-clair" class="theme-clair" title="Mode clair">
+            <span class="texte-accessible">Mode clair</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-sun.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-sun.svg" alt="">
+          </label>
+          <label for="theme-sombre" class="theme-sombre" title="Mode sombre">
+            <span class="texte-accessible">Mode sombre</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-moon.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-moon.svg" alt="">
+          </label>
+        </div>
+        <a class="bouton" href="contact.html#reservation">Réserver</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Contact et accès</h1>
+      <div class="deux-colonnes colonnes-contact">
+        <div>
+          <section id="acces">
+            <h2>Nous trouver</h2>
+            <a class="plan-acces" href="https://www.google.com/maps/search/?api=1&amp;query=Arras%2C%20France" aria-label="Situer Arras sur Google Maps">
+              <img src="../../assets/maquette/carte-image10.png" alt="">
+              <img src="../../assets/maquette/carte-image11.png" alt="Plan illustratif du centre d’Arras.">
+              <span>Plan d’accès</span>
+            </a>
+            <div class="encadre adresse">
+              <h3>Adresse du café</h3>
+              <address>12, rue des Ludiciens, 62000 Arras</address>
+            </div>
+          </section>
+          <section id="horaires">
+            <h2>Nos horaires</h2>
+            <div class="encadre heures">
+              <dl>
+                <div>
+                  <dt>Lundi</dt>
+                  <dd>Fermé</dd>
+                </div>
+                <div>
+                  <dt>Mardi</dt>
+                  <dd>14h00 – 22h00</dd>
+                </div>
+                <div>
+                  <dt>Mercredi</dt>
+                  <dd>10h00 – 22h00</dd>
+                </div>
+                <div>
+                  <dt>Jeudi</dt>
+                  <dd>14h00 – 22h00</dd>
+                </div>
+                <div>
+                  <dt>Vendredi</dt>
+                  <dd>14h00 – 00h00</dd>
+                </div>
+                <div>
+                  <dt>Samedi</dt>
+                  <dd>10h00 – 00h00</dd>
+                </div>
+                <div>
+                  <dt>Dimanche</dt>
+                  <dd>10h00 – 20h00</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        </div>
+        <div>
+          <section id="reservation">
+            <h2>Réserver / Nous contacter</h2>
+            <div class="encadre contact-reservation">
+              <form class="formulaire-reservation" action="mailto:contact@ludimoka.example?subject=Réservation" method="post" enctype="text/plain">
+                <h3>Réservation</h3>
+                <p>Renseignez vos coordonnées et le créneau souhaité.</p>
+                <label>Date<input type="date" name="Date" required></label>
+                <label>Heure<input type="time" name="Heure" required></label>
+                <label>Nombre de personnes<input type="number" name="Nombre de personnes" min="1" placeholder="Ex. : 2" required></label>
+                <label>Nom complet<input type="text" name="Nom complet" placeholder="Prénom et nom" autocomplete="name" required></label>
+                <label>Adresse e-mail<input type="email" name="Adresse e-mail" placeholder="nom@exemple.fr" autocomplete="email" required></label>
+                <button type="submit" class="bouton">Préparer la demande par mail</button>
+              </form>
+              <h3>Réservation par e-mail · <a href="mailto:contact@ludimoka.example">contact@ludimoka.example</a></h3>
+              <p>Accès libre sans réservation. Réservation conseillée le week-end et pour les événements spéciaux.</p>
+              <a class="bouton" href="mailto:contact@ludimoka.example?subject=Réservation">Réserver par mail</a>
+              <small>La réservation sera confirmée par le café après réception de votre demande.</small>
+            </div>
+          </section>
+          <section>
+            <h2>Informations pratiques</h2>
+            <div class="encadre informations">
+              <h3>Venir au café</h3>
+              <p>Venez seul : des tables ouvertes permettent de rejoindre d’autres joueurs.</p>
+              <p>Accès libre sans réservation. Réservation conseillée le week-end et pour les événements spéciaux.</p>
+              <p>Téléphone : 01 99 00 12 34 • Instagram : @ludimoka</p>
+              <small>Facebook : Ludimoka – Café ludique</small>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div><a href="contact.html#horaires">Horaires</a> <span aria-hidden="true">•</span> <a href="contact.html#acces">Adresse</a> <span aria-hidden="true">•</span> <a href="contact.html">Contact</a></div>
+      <a class="lien-mentions" href="../../pages/mentions/mentions.html">Mentions légales</a>
+    </footer>
+  </body>
+</html>

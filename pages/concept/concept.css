@@ -1,0 +1,110 @@
+.disposition-concept {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  grid-template-areas:
+    "photo valeurs"
+    "ambiance valeurs"
+    "ambiance histoire"
+    "seul histoire";
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: clamp(24px, 4.2vw, 60px);
+  row-gap: 24px;
+  align-items: start;
+}
+
+.disposition-concept section {
+  margin: 0;
+}
+
+.disposition-concept p {
+  max-width: none;
+  color: var(--texte-secondaire);
+}
+
+.photo-histoire,
+.ambiance img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.photo-histoire {
+  grid-area: photo;
+  aspect-ratio: 1.86;
+}
+
+.histoire {
+  grid-area: histoire;
+}
+
+.disposition-concept .ambiance {
+  grid-area: ambiance;
+  margin-top: 40px;
+}
+
+.ambiance img {
+  aspect-ratio: 2.6;
+}
+
+.disposition-concept .bloc-valeurs {
+  grid-area: valeurs;
+  margin-top: -36px;
+}
+
+.venir-seul {
+  grid-area: seul;
+  padding-top: 40px;
+}
+
+.valeurs {
+  display: grid;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.valeurs li {
+  background: var(--violet);
+  color: var(--texte-violet);
+  padding: 13px 20px;
+  border-radius: 16px;
+  font-size: clamp(1rem, 1.55vw, 1.28rem);
+  font-weight: 800;
+}
+
+.valeurs li:nth-child(even) {
+  background: var(--bleu);
+  color: var(--texte-bleu);
+}
+
+@media (max-width: 750px) {
+  .disposition-concept {
+    display: block;
+  }
+
+  .disposition-concept .bloc-valeurs,
+  .disposition-concept .ambiance,
+  .disposition-concept section {
+    margin-top: 24px;
+  }
+
+  .ambiance img {
+    aspect-ratio: 2.1;
+  }
+
+  .venir-seul {
+    padding-top: 0;
+  }
+
+  .valeurs {
+    grid-template: repeat(3, auto) / repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 8px;
+  }
+
+  .valeurs li {
+    padding: 10px 13px;
+  }
+}

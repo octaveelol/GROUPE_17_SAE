@@ -1,0 +1,126 @@
+.colonnes-contact {
+  gap: 32px clamp(28px, 3vw, 42px);
+}
+
+.colonnes-contact h2 {
+  font-size: clamp(1.5rem, 2.25vw, 1.875rem);
+}
+
+.plan-acces {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background: var(--card);
+  color: white;
+}
+
+.plan-acces img,
+.plan-acces span {
+  position: absolute;
+}
+
+.plan-acces img:first-child {
+  width: 222%;
+  left: -82%;
+  top: -45%;
+}
+
+.plan-acces img:nth-child(2) {
+  width: 127%;
+  right: 0;
+  top: 0;
+}
+
+.plan-acces span {
+  top: 14px;
+  left: 18px;
+  background: var(--nav);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.adresse {
+  margin-top: 18px;
+}
+
+.adresse address {
+  font-style: normal;
+}
+
+.adresse, .informations {
+  background: var(--bleu-pale);
+  color: var(--texte-bleu);
+  padding: 16px 20px;
+}
+
+.heures {
+  background: var(--violet);
+  color: var(--texte-violet);
+  padding: 20px;
+}
+
+.heures dl > div {
+  padding: 3px 16px;
+  border-radius: 4px;
+}
+
+.heures dl > div:nth-child(even) {
+  background: color-mix(in srgb, white 6%, transparent);
+}
+
+.heures dt {
+  font-weight: 800;
+}
+
+.contact-reservation {
+  padding: 20px 24px;
+  background: var(--formulaire);
+  overflow-wrap: anywhere;
+}
+
+.contact-reservation .formulaire-reservation {
+  margin-bottom: 22px;
+}
+
+.contact-reservation h3 {
+  font-family: Fredoka, sans-serif;
+  font-weight: normal;
+}
+
+.contact-reservation a.bouton {
+  display: flex;
+  border-radius: 24px;
+}
+
+.contact-reservation small {
+  display: block;
+  margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .contact-reservation {
+    padding-inline: 14px;
+  }
+
+  .plan-acces {
+    aspect-ratio: 358 / 170;
+  }
+
+  .adresse {
+    padding: 0;
+    margin-top: 10px;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .adresse h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

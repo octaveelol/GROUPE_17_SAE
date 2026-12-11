@@ -1,0 +1,159 @@
+.ludotheque h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  margin-bottom: clamp(24px, 3.2vw, 48px);
+}
+
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px clamp(14px, 2.5vw, 36px);
+  padding: 14px 20px;
+  margin-bottom: 26px;
+  border-radius: 20px;
+  background: var(--bleu-pale);
+  color: var(--texte-bleu);
+}
+
+.filtres fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.filtres legend {
+  margin-bottom: 3px;
+  font-weight: 800;
+}
+
+.options-filtre {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.options-filtre label {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: 31px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--filtre);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.options-filtre input:checked + label {
+  border-color: currentColor;
+  background: var(--filtre-actif);
+}
+
+.options-filtre input:focus-visible + label {
+  outline: 3px solid var(--accent);
+}
+
+.reinitialiser {
+  justify-self: start;
+  border: 0;
+  padding: 4px 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: .85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ludotheque .grille-jeux {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px clamp(16px, 4.2vw, 60px);
+}
+
+.ludotheque .fiche-jeu {
+  background: var(--violet);
+  color: var(--texte-violet);
+  padding: 14px;
+}
+
+.ludotheque .fiche-jeu img {
+  display: block;
+  aspect-ratio: 1.98;
+}
+
+.ludotheque .conseil-jeux {
+  max-width: none;
+  margin: 32px 0 12px;
+  color: var(--texte-secondaire);
+}
+
+.ludotheque > .bouton {
+  width: 100%;
+}
+
+.ludotheque:has(#filtre-age-6:checked) .fiche-jeu:not([data-age="6"]),
+.ludotheque:has(#filtre-age-10:checked) .fiche-jeu:not([data-age="10"]),
+.ludotheque:has(#filtre-age-16:checked) .fiche-jeu:not([data-age="16"]),
+.ludotheque:has(#filtre-joueurs-1-2:checked) .fiche-jeu:not([data-joueurs~="1-2"]),
+.ludotheque:has(#filtre-joueurs-2-4:checked) .fiche-jeu:not([data-joueurs~="2-4"]),
+.ludotheque:has(#filtre-joueurs-6:checked) .fiche-jeu:not([data-joueurs~="6"]),
+.ludotheque:has(#filtre-duree-courte:checked) .fiche-jeu:not([data-duree="courte"]),
+.ludotheque:has(#filtre-duree-moyenne:checked) .fiche-jeu:not([data-duree="moyenne"]),
+.ludotheque:has(#filtre-duree-longue:checked) .fiche-jeu:not([data-duree="longue"]),
+.ludotheque:has(#filtre-difficulte-facile:checked) .fiche-jeu:not([data-difficulte="facile"]),
+.ludotheque:has(#filtre-difficulte-moyen:checked) .fiche-jeu:not([data-difficulte="moyen"]),
+.ludotheque:has(#filtre-difficulte-expert:checked) .fiche-jeu:not([data-difficulte="expert"]) {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  .filtres {
+    grid-template-columns: 1fr;
+    padding: 12px 10px;
+  }
+
+  .options-filtre {
+    gap: 5px;
+  }
+
+  .options-filtre label {
+    font-size: .8rem;
+  }
+
+  .ludotheque .grille-jeux {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ludotheque .fiche-jeu {
+    padding: 9px;
+  }
+
+  .ludotheque .fiche-jeu img {
+    aspect-ratio: 1.36;
+  }
+}
+
+.ludotheque .grille-jeux {
+  counter-reset: jeux-visibles;
+}
+
+.ludotheque .fiche-jeu {
+  counter-increment: jeux-visibles;
+}
+
+.resultat-jeux {
+  display: none;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: .9rem;
+}
+
+.resultat-jeux::after {
+  content: counter(jeux-visibles);
+}
+
+.filtres:has(input:checked:not([id$="-tous"], [id$="-toutes"])) + .grille-jeux .resultat-jeux {
+  display: block;
+}

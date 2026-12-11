@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Événements - Ludi Moka</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="evenements.css">
+  </head>
+  <body class="page-evenements">
+    <header>
+      <a class="lien-accueil" href="../../index.html"><img src="../../assets/maquette/logo.png" alt=""> Ludi Moka</a>
+      <details class="menu-mobile">
+        <summary aria-label="Menu de navigation" aria-controls="navigation">☰</summary>
+      </details>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="../../index.html">Accueil</a>
+        <a href="../concept/concept.html">Notre concept</a>
+        <a href="../jeux/jeux.html">Jeux &amp; activités</a>
+        <a href="evenements.html" aria-current="page">Événements</a>
+        <a href="../carte/carte.html">Carte &amp; tarifs</a>
+        <a href="../contact/contact.html">Contact &amp; accès</a>
+        <div class="choix-theme" role="group" aria-label="Thème du site">
+          <input class="texte-accessible" id="theme-clair" type="radio" name="theme" checked>
+          <input class="texte-accessible" id="theme-sombre" type="radio" name="theme">
+          <label for="theme-clair" class="theme-clair" title="Mode clair">
+            <span class="texte-accessible">Mode clair</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-sun.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-sun.svg" alt="">
+          </label>
+          <label for="theme-sombre" class="theme-sombre" title="Mode sombre">
+            <span class="texte-accessible">Mode sombre</span>
+            <img class="icone-claire" src="../../assets/maquette/clair-moon.svg" alt="">
+            <img class="icone-sombre" src="../../assets/maquette/sombre-moon.svg" alt="">
+          </label>
+        </div>
+        <a class="bouton" href="../contact/contact.html#reservation">Réserver</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Événements</h1>
+      <section class="programme-semaine">
+        <h2>Événements hebdomadaires</h2>
+        <p>Accès libre sans réservation. Réservation conseillée le week-end et pour les événements spéciaux.</p>
+        <dl>
+          <div>
+            <dt>Mardi</dt>
+            <dd>Soirée découverte de nouveaux jeux</dd>
+          </div>
+          <div>
+            <dt>Mercredi</dt>
+            <dd>Après-midi jeux en famille</dd>
+          </div>
+          <div>
+            <dt>Jeudi</dt>
+            <dd>Soirée quiz et blind test</dd>
+          </div>
+          <div>
+            <dt>Vendredi</dt>
+            <dd>Soirée jeux d’ambiance</dd>
+          </div>
+          <div>
+            <dt>Samedi</dt>
+            <dd>Tournois et soirées thématiques</dd>
+          </div>
+          <div>
+            <dt>Dimanche</dt>
+            <dd>Rencontres entre joueurs</dd>
+          </div>
+        </dl>
+      </section>
+      <div class="deux-colonnes choix-date">
+        <section>
+          <h2>Choisir une date</h2>
+          <div class="encadre mois">
+            <h3>Décembre 2026</h3>
+            <div class="calendrier">
+              <b>L</b>
+              <b>M</b>
+              <b>M</b>
+              <b>J</b>
+              <b>V</b>
+              <b>S</b>
+              <b>D</b>
+              <span></span>
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <a href="#programme">4</a>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+              <span>9</span>
+              <span>10</span>
+              <span class="jour-marque">11</span>
+              <span>12</span>
+              <span>13</span>
+              <span>14</span>
+              <span>15</span>
+              <span>16</span>
+              <span>17</span>
+              <span>18</span>
+              <span class="jour-marque">19</span>
+              <span>20</span>
+              <span>21</span>
+              <span>22</span>
+              <span>23</span>
+              <span>24</span>
+              <span>25</span>
+              <span>26</span>
+              <span>27</span>
+              <span>28</span>
+              <span class="jour-marque">29</span>
+              <span>30</span>
+              <span>31</span>
+            </div>
+          </div>
+        </section>
+        <section id="programme">
+          <h2>Vendredi 4 décembre</h2>
+          <div class="liste-evenements">
+            <article class="evenement">
+              <b>04</b>
+              <div>
+                <h3>Ludo</h3>
+                <small>18h00 • Infos pratiques</small>
+              </div>
+            </article>
+            <article class="evenement">
+              <b>04</b>
+              <div>
+                <h3>Tournoi Magic</h3>
+                <small>20h00 • Infos pratiques</small>
+              </div>
+            </article>
+            <article class="evenement">
+              <b>04</b>
+              <div>
+                <h3>Monopoly</h3>
+                <small>16h00 • Infos pratiques</small>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <section id="reservation">
+        <h2>Réserver</h2>
+        <form class="formulaire-reservation" action="mailto:contact@ludimoka.example?subject=Réservation" method="post" enctype="text/plain">
+          <h3>Réservation</h3>
+          <p>Renseignez vos coordonnées et le créneau souhaité.</p>
+          <label>Date<input type="date" name="Date" required></label>
+          <label>Heure<input type="time" name="Heure" required></label>
+          <label>Nombre de personnes<input type="number" name="Nombre de personnes" min="1" placeholder="Ex. : 2" required></label>
+          <label>Nom complet<input type="text" name="Nom complet" placeholder="Prénom et nom" autocomplete="name" required></label>
+          <label>Adresse e-mail<input type="email" name="Adresse e-mail" placeholder="nom@exemple.fr" autocomplete="email" required></label>
+          <button type="submit" class="bouton">Préparer la demande par mail</button>
+        </form>
+        <a class="bouton reservation-contact" href="../contact/contact.html#reservation">Réserver via la page Contact</a>
+      </section>
+    </main>
+    <footer>
+      <div><a href="../contact/contact.html#horaires">Horaires</a> <span aria-hidden="true">•</span> <a href="../contact/contact.html#acces">Adresse</a> <span aria-hidden="true">•</span> <a href="../contact/contact.html">Contact</a></div>
+      <a class="lien-mentions" href="../../pages/mentions/mentions.html">Mentions légales</a>
+    </footer>
+  </body>
+</html>
