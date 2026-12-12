@@ -1,6 +1,6 @@
 .ludotheque h2 {
   font-size: clamp(1.45rem, 2.2vw, 1.8rem);
-  margin-bottom: clamp(24px, 3.2vw, 48px);
+  margin-bottom: 8px;
 }
 
 .filtres {
@@ -79,7 +79,8 @@
 
 .ludotheque .fiche-jeu img {
   display: block;
-  aspect-ratio: 1.98;
+  height: auto;
+  aspect-ratio: 3 / 2;
 }
 
 .ludotheque .conseil-jeux {
@@ -93,9 +94,9 @@
 }
 
 /* Une carte est masquée si elle ne correspond pas au filtre coché. */
-.ludotheque:has(#filtre-age-6:checked) .fiche-jeu:not([data-age="6"]),
-.ludotheque:has(#filtre-age-10:checked) .fiche-jeu:not([data-age="10"]),
-.ludotheque:has(#filtre-age-16:checked) .fiche-jeu:not([data-age="16"]),
+.ludotheque:has(#filtre-age-6:checked) .fiche-jeu:not([data-age~="6"]),
+.ludotheque:has(#filtre-age-10:checked) .fiche-jeu:not([data-age~="10"]),
+.ludotheque:has(#filtre-age-16:checked) .fiche-jeu:not([data-age~="16"]),
 .ludotheque:has(#filtre-joueurs-1-2:checked) .fiche-jeu:not([data-joueurs~="1-2"]),
 .ludotheque:has(#filtre-joueurs-2-4:checked) .fiche-jeu:not([data-joueurs~="2-4"]),
 .ludotheque:has(#filtre-joueurs-6:checked) .fiche-jeu:not([data-joueurs~="6"]),
@@ -131,9 +132,7 @@
     padding: 9px;
   }
 
-  .ludotheque .fiche-jeu img {
-    aspect-ratio: 1.36;
-  }
+
 }
 
 .ludotheque .grille-jeux {
@@ -157,4 +156,44 @@
 
 .filtres:has(input:checked:not([id$="-tous"], [id$="-toutes"])) + .grille-jeux .resultat-jeux {
   display: block;
+}
+
+.ludotheque .origine {
+  max-width: none;
+  margin: 0 0 24px;
+  font-size: .95rem;
+  color: var(--texte-secondaire);
+}
+
+.origine a {
+  text-decoration: underline;
+}
+
+.ludotheque .fiche-jeu {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fiche-jeu .identite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 6px;
+  font-size: .8rem;
+  font-weight: 800;
+  margin: 12px 4px 6px;
+}
+
+.ludotheque .fiche-jeu small {
+  display: block;
+  margin: 3px 4px;
+}
+
+@media (max-width: 540px) {
+  .ludotheque .grille-jeux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ludotheque .fiche-jeu {
+    padding: 12px;
+  }
 }
