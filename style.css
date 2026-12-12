@@ -461,7 +461,10 @@ dd {
 }
 
 @media (min-width: 1061px) {
-  :root:has(#theme-sombre:checked) .choix-theme {
+  .choix-theme {
+    width: 76px;
+    height: 30px;
+    background-size: 100% 100%;
     order: 1;
   }
 }
