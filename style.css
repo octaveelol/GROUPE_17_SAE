@@ -1,147 +1,111 @@
-/* Polices locales */
+/* Mode de lecture
+   .nom cible tous les éléments de class="nom".
+   .jeu .nom cible seulement les noms à l’intérieur des jeux.
+   Une virgule permet de donner le même style à plusieurs classes. */
+
+/* Les deux polices sont enregistrées dans le dossier assets. */
 @font-face {
   font-family: Fredoka;
-  src: url("assets/FredokaOne-Regular.ttf") format("truetype");
-  font-display: swap;
+  src: url("assets/polices/FredokaOne-Regular.ttf") format("truetype");
 }
 
 @font-face {
   font-family: Nunito;
-  src: url("assets/Nunito.woff2") format("woff2");
+  src: url("assets/polices/Nunito.woff2") format("woff2");
   font-weight: 400 800;
-  font-display: swap;
 }
 
-/* Couleurs du site et du thème sombre */
-:root {
-  color-scheme: light;
-  --fond: #fff;
-  --texte: #333;
-  --texte-secondaire: #5c5c5c;
-  --bleu-marine: #172243;
-  --fond-carte: #efefef;
-  --rose: #d31468;
-  --rose-survol: #a71052;
-  --accent: #f72585;
-  --violet: #dcbaf3;
-  --texte-violet: #5f0b97;
-  --date: #e9dbf3;
-  --bleu: #99abff;
-  --texte-bleu: #122b76;
-  --bleu-pale: #eef2ff;
-  --filtre: #d7dfff;
-  --filtre-actif: #fff;
-  --jour-actif: #4361ee;
-  --formulaire: #fad0e3;
-  --champ: #fff9fc;
-  --bord-champ: #a37791;
-  --bouton-formulaire: #172243;
-  --menu-fond: #99abff;
-  --menu-texte: #172243;
-  --menu-lien: #fff;
-  --largeur-theme: 66.88px;
-  --hauteur-theme: 26.4px;
-  --soleil: url("assets/maquette/clair-sun.svg");
-  --lune: url("assets/maquette/clair-moon.svg");
-  --date-accueil: transparent;
-  --interrupteur: url("assets/maquette/clair-modeclairsombre.svg");
-  --selection-theme: url("assets/maquette/clair-selectedbackground.svg");
-  font: 16px/1.45 Nunito, "Trebuchet MS", sans-serif;
-  background: var(--fond);
-  color: var(--texte);
+/* Style commun aux deux versions. Les couleurs de départ sont celles du mode clair. */
+html {
+  font-family: Nunito, sans-serif;
+  line-height: 1.45;
+  background: white;
+  color: #333;
 }
 
-
-:root:has(#theme-sombre:checked) {
-  color-scheme: dark;
-  --fond: #0d0d0d;
-  --texte: #f5f3fa;
-  --texte-secondaire: #c8c2d0;
-  --fond-carte: #212431;
-  --rose: #bc145e;
-  --accent: #f4529b;
-  --violet: #39234e;
-  --texte-violet: #f0d9ff;
-  --date: #503563;
-  --bleu: #303a5e;
-  --texte-bleu: #e1e8ff;
-  --bleu-pale: #172243;
-  --filtre: #303a5e;
-  --filtre-actif: #51365f;
-  --jour-actif: #4361ee;
-  --formulaire: #302333;
-  --champ: #211823;
-  --bord-champ: #92778e;
-  --bouton-formulaire: #303a5e;
-  --menu-fond: #303a5e;
-  --menu-texte: #fff;
-  --menu-lien: #172243;
-  --largeur-theme: 76px;
-  --hauteur-theme: 30px;
-  --soleil: url("assets/maquette/sombre-sun.svg");
-  --lune: url("assets/maquette/sombre-moon.svg");
-  --date-accueil: var(--date);
-  --interrupteur: url("assets/maquette/sombre-modeclairsombre.svg");
-  --selection-theme: url("assets/maquette/sombre-selectedbackground.svg");
-}
-
+/* La largeur inclut les bordures et les espaces intérieurs. */
 * {
   box-sizing: border-box;
 }
 
+/* margin règle les espaces autour du bloc et padding ceux à l’intérieur.
+   Avec deux valeurs, on règle le haut et le bas, puis les côtés.
+   Avec trois, on règle le haut, les côtés, puis le bas. */
 body {
   margin: auto;
   max-width: 1440px;
+  /* Au minimum, la page remplit la hauteur de la fenêtre. */
   min-height: 100vh;
+  /* column empile les éléments de haut en bas. */
   display: flex;
-  flex-direction: column;
+  flex-flow: column;
 }
 
-/* Navigation et pied de page */
-header, footer {
+/* Une classe commence par un point. Elle peut servir sur plusieurs pages. */
+.ligne, .detail, .gras {
+  display: inline;
+}
+
+.detail {
+  font-size: smaller;
+}
+
+.lettre {
+  font-weight: 900;
+}
+
+.gras, .nom, .date {
+  font-weight: bold;
+}
+
+/* Le bandeau du haut et le pied de page partagent les mêmes couleurs. */
+.entete, .pied {
   margin: 4px 16px;
   border-radius: 12px;
-  background: var(--bleu-marine);
+  background: #172243;
   color: #fff;
 }
 
-header, nav, .lien-accueil {
+/* flex place les éléments côte à côte. gap les espace.
+   align-items les centre ici dans le sens vertical. */
+.entete, .menu, .lien-accueil {
   display: flex;
   align-items: center;
 }
 
-header, nav {
+.entete, .menu {
   gap: 16px;
   justify-content: space-between;
 }
 
-header {
+.entete {
   position: relative;
   z-index: 1;
   min-height: 76px;
-  padding: 10px 20px;
+  padding: 6px 20px;
 }
 
 .lien-accueil {
-  font: 24px Fredoka, sans-serif;
+  font-family: Fredoka, sans-serif;
+  font-size: 24px;
+  line-height: normal;
   gap: 5px;
-  white-space: nowrap;
 }
 
 .lien-accueil img {
-  width: 52px;
-  aspect-ratio: 1;
+  width: 44px;
+  height: 64px;
 }
 
-nav {
-  width: 79%;
+.menu {
+  flex: 1;
 }
 
 a {
   color: inherit;
 }
 
-header a, footer a, h2 a, .bouton {
+.entete a, .pied a, .sous-titre a, .bouton {
   text-decoration: none;
 }
 
@@ -149,58 +113,59 @@ a:hover {
   text-decoration: underline;
 }
 
-nav a {
-  font-size: .94rem;
+.menu {
+  font-size: 15px;
 }
 
-[aria-current], .bouton, h1, h2 {
+[aria-current], .bouton, .titre, .sous-titre {
   font-family: Fredoka, sans-serif;
   font-weight: normal;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline: 3px solid #f72585;
 }
 
-.menu-mobile {
+#ouvrir, .menu-mobile {
   display: none;
 }
 
-footer {
-  margin-bottom: 18px;
+.pied {
+  margin: 4px 16px 18px;
   min-height: 90px;
   padding: 16px 14px;
 }
 
-main {
+/* Le contenu prend la place libre entre le menu et le pied de page. */
+.contenu {
   flex: 1;
-  padding: clamp(24px, 3.5vw, 52px) clamp(16px, 4.2vw, 60px) 60px;
+  padding: 44px 4% 60px;
 }
 
-section + section, .deux-colonnes + section {
-  margin-top: 44px;
+/* Le signe + cible le bloc qui vient juste après un autre bloc. */
+.bloc + .bloc, .deux-colonnes + .bloc {
+  margin: 44px 0 0;
 }
 
-h1, h2, h3, p {
+.titre, .sous-titre, .nom, .texte {
   margin: 0 0 .65em;
 }
 
-h1 {
-  font-size: clamp(2.25rem, 3.8vw, 3rem);
+.titre {
+  font-size: 48px;
   line-height: 1.18;
 }
 
-h2 {
-  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+.sous-titre {
+  font-size: 38px;
   line-height: 1.2;
 }
 
-h3 {
-  font-size: 1.16rem;
+.nom {
+  font-size: 19px;
 }
 
-p {
+.texte {
   max-width: 65ch;
 }
 
@@ -208,229 +173,192 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--rose);
+  background: #d31468;
   color: white;
   border: 0;
   border-radius: 12px;
   padding: 12px 24px;
   min-height: 44px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 16px;
   text-align: center;
 }
 
-.bouton:hover {
-  background: var(--rose-survol);
+.menu .bouton {
+  width: 16%;
 }
 
-nav .bouton {
-  flex: 0 0 clamp(98px, 13.55vw, 195px);
-}
-
-.deux-colonnes {
+/* Chaque 1fr prend une part de la place disponible. Ici, deux parts égales. */
+.deux-colonnes, .grille-tarifs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 22px;
 }
 
-.deux-colonnes > section {
-  margin-top: 0;
+.deux-colonnes > .bloc {
+  margin: 0;
 }
 
 .bouton-large {
-  min-width: min(100%, 300px);
-  margin-top: 12px;
+  width: 300px;
+  max-width: 100%;
+  margin: 12px 0 0;
 }
 
-.deux-colonnes > img, .gagnants img {
+/* cover remplit le cadre sans déformer la photo. */
+.ambiance img, .deux-colonnes > img, .gagnants img {
   aspect-ratio: 1.72;
   object-fit: cover;
   border-radius: 18px;
 }
 
-.deux-colonnes > img {
+.ambiance img, .deux-colonnes > img {
   width: 100%;
 }
 
-.encadre, .fiche-jeu {
-  background: var(--fond-carte);
+.encadre,
+.jeu,
+.evenement,
+.valeurs > div,
+.programme-semaine .planning > div,
+.page-evenements .formulaire-reservation {
   border-radius: 16px;
+}
+
+.jeu {
+  background: #efefef;
+  padding: 12px;
+}
+
+/* Couleurs communes aux cartes */
+.evenement, .valeurs > div, .heures, .grille-tarifs > .bloc, .ludotheque .jeu {
+  background: #dcbaf3;
+  color: #5f0b97;
+}
+
+.valeurs > div:nth-child(even),
+.grille-tarifs .restauration,
+.programme-semaine .planning > div,
+.calendrier .numero {
+  background: #99abff;
+  color: #122b76;
+}
+
+.adresse, .informations {
+  background: #eef2ff;
+  color: #122b76;
 }
 
 .evenement {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: var(--violet);
-  color: var(--texte-violet);
-  border-radius: 16px;
   padding: 12px;
 }
 
-.evenement b {
-  display: grid;
-  place-items: center;
+.evenement .date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-width: 64px;
   height: 70px;
   border-radius: 10px;
-  background: var(--date);
-  color: var(--texte);
-  font-size: 1.45rem;
+  background: #e9dbf3;
+  color: #333;
+  font-size: 23px;
 }
 
+/* Quatre jeux sur la page d’accueil. La ludothèque en affiche trois par ligne. */
 .grille-jeux {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 20px;
 }
 
-.fiche-jeu {
-  padding: 12px;
-}
-
-.fiche-jeu img {
+.jeu img {
   width: 100%;
   aspect-ratio: 1.8;
   object-fit: cover;
   border-radius: 14px;
 }
 
-.fiche-jeu h3 {
+.jeu .nom {
   margin: 4px 4px 0;
 }
 
-.fiche-jeu small {
-  margin-left: 4px;
+.jeu .detail {
+  margin: 0 0 0 4px;
 }
 
-.encadre {
-  padding: clamp(18px, 2.4vw, 36px);
-}
-
-dl, dd {
-  margin: 0;
-}
-
-dl > div {
+/* Le nom du jour et son horaire sont placés aux deux extrémités. */
+.planning > div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
 }
 
-dd {
+.info {
   text-align: right;
 }
 
-.titre-page::after {
+/* Le trait rose sous le titre est dessiné après le texte. */
+.contenu > .titre::after {
   content: "";
   display: block;
-  width: min(280px, 100%);
+  width: 240px;
   height: 6px;
-  margin-top: 6px;
+  margin: 6px 0 0;
   border-radius: 3px;
-  background: var(--accent);
+  background: #f72585;
 }
 
 .lien-mentions {
   display: inline-block;
-  margin-top: 4px;
+  margin: 4px 0 0;
   color: #cdccde;
-  font-size: .875rem;
+  font-size: 14px;
+}
+
+/* Mentions légales */
+.texte-mentions .liste {
+  margin: 18px 0;
+  padding: 0 0 0 40px;
+}
+
+.element {
+  display: list-item;
 }
 
 .texte-mentions {
   margin: 36px 10px 0;
-  font-size: 1.15rem;
+  font-size: 18px;
 }
 
-.texte-mentions p {
+.texte-mentions .texte {
   max-width: 105ch;
 }
 
-.texte-mentions address {
-  margin-bottom: 16px;
-  font-style: normal;
+.texte-mentions .coordonnees {
+  margin: 0 0 16px;
 }
 
-.texte-accessible {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+/* Le changement de page se fait avec le lien HTML qui entoure cette image. */
+.choix-theme img {
+  display: block;
+  width: 76px;
 }
 
-/* Le bouton affiche les deux icônes avec le thème actif en violet. */
-.choix-theme {
-  flex: none;
-  width: var(--largeur-theme);
-  height: var(--hauteur-theme);
-  background: var(--interrupteur) center no-repeat;
-}
-
-.choix-theme label {
-  display: flex;
-  height: 100%;
-  border-radius: 20px;
-  cursor: pointer;
-}
-
-.choix-theme label::before,
-.choix-theme label::after {
-  content: "";
-  width: 50%;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.choix-theme label::before {
-  background-image: var(--soleil), var(--selection-theme);
-}
-
-.choix-theme label::after {
-  background-image: var(--lune);
-}
-
-#theme-sombre:checked + label::before {
-  background-image: var(--soleil);
-}
-
-#theme-sombre:checked + label::after {
-  background-image: var(--lune), var(--selection-theme);
-}
-
-#theme-sombre:focus-visible + label {
-  outline: 3px solid var(--accent);
-}
-
-/* Formulaire partagé entre les pages Contact et Événements */
+/* Les champs du formulaire sont placés les uns sous les autres. */
 .formulaire-reservation {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px 12px;
+  display: flex;
+  flex-flow: column;
+  gap: 10px;
 }
 
-.formulaire-reservation > * {
-  grid-column: 1 / -1;
-}
-
-.formulaire-reservation > label {
-  grid-column: span 2;
-  min-width: 0;
-  display: grid;
-  align-content: start;
-  gap: 4px;
-  font-size: .9rem;
-  font-weight: 700;
-}
-
-.formulaire-reservation .champ-large {
-  grid-column: span 3;
+.formulaire-reservation label {
+  font-size: 15px;
+  font-weight: bold;
 }
 
 .formulaire-reservation input {
@@ -438,143 +366,498 @@ dd {
   min-width: 0;
   min-height: 44px;
   padding: 8px 10px;
-  border: 1px solid var(--bord-champ);
+  border: 1px solid #a37791;
   border-radius: 10px;
   color: inherit;
-  background: var(--champ);
-  font: inherit;
+  background: #fff9fc;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
   font-weight: 400;
 }
 
-.formulaire-reservation h3,
-.formulaire-reservation p {
+.formulaire-reservation .nom, .formulaire-reservation .texte {
   max-width: none;
-  margin-bottom: 2px;
+  margin: 0 0 2px;
 }
 
 .formulaire-reservation .bouton {
-  background: var(--bouton-formulaire);
+  background: #172243;
 }
 
-.formulaire-reservation .bouton:hover {
-  background: var(--rose-survol);
+.bouton:hover, .formulaire-reservation .bouton:hover {
+  background: #a71052;
 }
 
-@media (min-width: 1061px) {
-  .choix-theme {
-    width: 76px;
-    height: 30px;
-    background-size: 100% 100%;
-    order: 1;
+/* Accueil */
+.intro {
+  align-items: center;
+  gap: 36px;
+}
+
+.intro .titre {
+  font-size: 64px;
+}
+
+.intro .texte {
+  max-width: 52ch;
+}
+
+.titre-semaine {
+  margin: 0 0 .65em;
+  font-family: Nunito, sans-serif;
+  font-weight: bold;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.action-semaine {
+  text-align: right;
+  margin: 18px 0 0;
+}
+
+.action-semaine .bouton {
+  max-width: 100%;
+}
+
+.gagnants {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 23px;
+}
+
+.gagnants img {
+  width: 48%;
+}
+
+.semaine {
+  gap: 42px;
+}
+
+.semaine .evenement .date {
+  background: transparent;
+}
+
+.intro .texte, .presentation-cafe .texte {
+  color: #5c5c5c;
+}
+
+/* Concept : les blocs suivent l’ordre du HTML sur deux colonnes. */
+.disposition-concept {
+  align-items: start;
+  gap: 32px;
+}
+
+.disposition-concept .texte {
+  color: #5c5c5c;
+}
+
+.valeurs > div {
+  padding: 10px 16px;
+  margin: 0 0 10px;
+  font-weight: bold;
+}
+
+/* Carte : la restauration occupe la colonne de droite. */
+.grille-tarifs {
+  gap: 24px;
+  margin: 0 0 24px;
+  font-size: 18px;
+}
+
+.restauration {
+  /* Les bords de la grille sont numérotés à partir de 1.
+     grid-area indique les limites du bloc : haut, gauche, bas, droite. */
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.grille-tarifs > .bloc {
+  margin: 0;
+  padding: 18px 16px;
+}
+
+.grille-tarifs .sous-titre {
+  margin: 0 0 3px;
+  font-size: 30px;
+}
+
+.grille-tarifs .detail {
+  display: block;
+  margin: 10px 0 0;
+}
+
+.boissons .liste {
+  columns: 2;
+}
+
+/* Contact */
+.colonnes-contact {
+  gap: 32px;
+}
+
+.colonnes-contact .sous-titre {
+  font-size: 30px;
+}
+
+/* Les deux images sont superposées pour reconstituer le plan.
+   inset donne les distances dans cet ordre : haut, droite, bas, gauche.
+   auto laisse le navigateur calculer la distance de ce côté. */
+.plan-acces {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #efefef;
+  color: white;
+}
+
+.plan-acces img, .plan-acces .ligne {
+  position: absolute;
+}
+
+.plan-acces img:first-child {
+  width: 222%;
+  inset: -45% auto auto -82%;
+}
+
+.plan-acces img:nth-child(2) {
+  width: 127%;
+  inset: 0 0 auto auto;
+}
+
+.plan-acces .ligne {
+  inset: 14px auto auto 18px;
+  background: #172243;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.adresse {
+  margin: 18px 0 0;
+}
+
+.adresse, .informations {
+  padding: 16px 20px;
+}
+
+.heures {
+  padding: 20px;
+}
+
+.heures .planning > div {
+  padding: 3px 16px;
+  border-radius: 4px;
+}
+
+.heures .planning > div:nth-child(even) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.heures .jour {
+  font-weight: 800;
+}
+
+.contact-reservation {
+  padding: 20px 24px;
+  background: #fad0e3;
+  overflow-wrap: anywhere;
+}
+
+.contact-reservation .formulaire-reservation {
+  margin: 0 0 22px;
+}
+
+.contact-reservation .nom {
+  font-family: Fredoka, sans-serif;
+  font-weight: normal;
+}
+
+.contact-reservation a.bouton {
+  display: flex;
+  border-radius: 24px;
+}
+
+.contact-reservation .detail {
+  display: block;
+  margin: 12px 0 0;
+}
+
+/* Événements */
+.programme-semaine .sous-titre {
+  margin: 0 0 4px;
+}
+
+.programme-semaine .texte {
+  max-width: none;
+}
+
+.programme-semaine .planning {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.programme-semaine .planning > div {
+  display: block;
+  min-height: 124px;
+  padding: 16px;
+}
+
+.programme-semaine .jour {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-family: Fredoka, sans-serif;
+  line-height: normal;
+}
+
+.programme-semaine .info {
+  text-align: left;
+}
+
+.choix-date {
+  gap: 24px;
+  margin: 30px 0 0;
+}
+
+.choix-date > .bloc {
+  display: flex;
+  flex-flow: column;
+}
+
+.mois {
+  flex: 1;
+  background: #172243;
+  color: white;
+  padding: 16px;
+  min-height: 285px;
+}
+
+/* Une colonne pour chaque jour de la semaine. */
+.calendrier {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.calendrier > * {
+  padding: 5px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.calendrier a, .calendrier .jour-marque {
+  background: #4361ee;
+  color: white;
+}
+
+.liste-evenements {
+  display: grid;
+  gap: 12px;
+}
+
+.page-evenements .formulaire-reservation {
+  background: #fad0e3;
+  padding: 28px;
+}
+
+.reservation-contact {
+  margin: 12px 0 0;
+}
+
+/* Ludothèque. Les règles qui cachent les jeux sont dans filtres.css. */
+.ludotheque > .texte {
+  max-width: none;
+  color: #5c5c5c;
+}
+
+.ludotheque .sous-titre {
+  font-size: 29px;
+  margin: 0 0 8px;
+}
+
+.ludotheque .grille-jeux {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.ludotheque .jeu {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ludotheque .jeu img {
+  display: block;
+  aspect-ratio: 3 / 2;
+}
+
+.conseil-jeux {
+  margin: 32px 0 12px;
+}
+
+.ludotheque .bouton {
+  width: 100%;
+}
+
+.ludotheque .origine {
+  margin: 0 0 24px;
+  font-size: 15px;
+}
+
+.origine a {
+  text-decoration: underline;
+}
+
+.ludotheque .categorie {
+  display: flex;
+  flex-flow: wrap;
+  justify-content: space-between;
+  gap: 2px 6px;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 12px 4px 6px;
+}
+
+.ludotheque .jeu .detail {
+  display: block;
+  margin: 3px 4px;
+}
+
+/* Sur tablette, le menu se déplie sous le bouton ☰. */
+@media (max-width: 1100px) {
+  /* La case invisible reste accessible au clavier. Son étiquette affiche ☰. */
+  #ouvrir {
+    display: block;
+    position: absolute;
+    opacity: 0;
   }
-}
 
-@media (max-width: 1060px) {
   .menu-mobile {
     display: block;
-  }
-
-  .menu-mobile summary {
     cursor: pointer;
-    list-style: none;
-    padding: 4px 10px;
-    font-size: 1.5rem;
+    font-size: 24px;
   }
 
-  .menu-mobile:not([open]) + nav {
+  #ouvrir:focus-visible + .menu-mobile {
+    outline: 3px solid #f72585;
+  }
+
+  .menu {
     display: none;
-  }
-
-  header nav {
     position: absolute;
-    top: 100%;
-    right: 0;
-    width: min(260px, 100%);
-    background: var(--menu-fond);
-    color: var(--menu-texte);
-    align-items: stretch;
-    flex-direction: column;
-    padding: 16px;
+    inset: 100% 0 auto auto;
+    width: 260px;
+    background: #172243;
+    flex-flow: column;
+    padding: 18px;
     border-radius: 12px;
-    gap: 3px;
   }
 
-  #navigation a {
-    padding: 8px 12px;
-    background: var(--menu-lien);
-    border-radius: 8px;
-    font-weight: 700;
+  /* Si la case est cochée, on montre le menu qui la suit. */
+  #ouvrir:checked ~ .menu {
+    display: flex;
   }
 
-  #navigation .bouton {
-    flex: none;
+  .menu .bouton {
     width: 100%;
-    margin-top: 12px;
-    background: var(--rose);
   }
 
-  #navigation .choix-theme {
-    order: -1;
-    align-self: flex-end;
-    margin-bottom: 8px;
+  .contenu {
+    padding: 28px;
+  }
+
+  .titre, .intro .titre {
+    font-size: 40px;
+  }
+
+  .sous-titre {
+    font-size: 28px;
+  }
+
+  .grille-jeux, .ludotheque .grille-jeux {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 650px) {
-  header {
-    min-height: 58px;
-    margin: 16px;
-    padding: 4px 12px 4px 4px;
+/* Sur téléphone, les deux grandes colonnes passent l’une sous l’autre. */
+@media (max-width: 750px) {
+  .entete {
+    padding: 4px 12px;
+    min-height: 56px;
   }
 
   .lien-accueil {
-    font-size: 1.125rem;
+    font-size: 20px;
   }
 
   .lien-accueil img {
-    width: 44px;
+    width: 34px;
+    height: 50px;
   }
 
-  main {
-    padding-top: 8px;
+  .contenu {
+    padding: 20px 16px;
   }
 
-  .deux-colonnes {
+  .titre, .intro .titre {
+    font-size: 34px;
+  }
+
+  .sous-titre {
+    font-size: 26px;
+  }
+
+  .deux-colonnes, .grille-tarifs {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .restauration {
+    grid-area: auto;
   }
 
   .bouton {
     width: 100%;
   }
 
+  .masque-mobile {
+    display: none;
+  }
+
   .grille-jeux {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .fiche-jeu img {
-    aspect-ratio: 1.36;
+  .gagnants {
+    font-size: 18px;
   }
 
-  section + section {
-    margin-top: 28px;
+  .programme-semaine .planning {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
-  .titre-page::after {
-    width: 150px;
-    margin-top: 12px;
+  .programme-semaine .planning > div {
+    padding: 10px;
   }
 
-  .formulaire-reservation {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .contact-reservation, .heures {
+    padding: 14px;
   }
 
-  .formulaire-reservation > label,
-  .formulaire-reservation .champ-large {
-    grid-column: span 1;
+  .heures .planning > div {
+    padding: 4px;
+  }
+}
+
+@media (max-width: 540px) {
+  .ludotheque .grille-jeux {
+    grid-template-columns: 1fr;
   }
 
-  .formulaire-reservation .champ-email {
-    grid-column: 1 / -1;
+  .boissons .liste {
+    columns: 1;
   }
 }

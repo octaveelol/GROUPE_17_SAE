@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Événements - Ludi Moka (mode sombre)</title>
+
+    <!-- ../ remonte au dossier qui contient le CSS et les images. -->
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Les couleurs sombres remplacent les couleurs claires. -->
+    <link rel="stylesheet" href="../sombre.css">
+  </head>
+  <body class="page-evenements">
+
+    <!-- En haut de la page, le logo ramène à l’accueil. -->
+    <div class="entete">
+      <a class="lien-accueil" href="../index-sombre.html"><img src="../assets/images/commun/logo.svg" alt=""> Ludi&nbsp;Moka</a>
+
+      <!-- Sur téléphone, cocher cette case ouvre le menu. -->
+      <input type="checkbox" id="ouvrir" aria-label="Menu de navigation" aria-controls="navigation">
+      <label class="menu-mobile" for="ouvrir">☰</label>
+
+      <!-- Les liens du menu gardent le thème actuel. -->
+      <div class="menu" role="navigation" id="navigation" aria-label="Navigation principale">
+        <a href="../index-sombre.html">Accueil</a>
+        <a href="concept-sombre.html">Notre concept</a>
+        <a href="jeux-sombre.html">Jeux &amp; activités</a>
+        <a href="evenements-sombre.html" aria-current="page">Événements</a>
+        <a href="carte-sombre.html">Carte &amp; tarifs</a>
+        <a href="contact-sombre.html">Contact &amp; accès</a>
+        <a class="bouton" href="contact-sombre.html#reservation">Réserver</a>
+
+        <!-- Ce lien ouvre la même page dans l’autre couleur. -->
+        <a class="choix-theme" href="evenements.html">
+          <img src="../assets/images/commun/theme-sombre.svg" alt="Passer au mode clair">
+        </a>
+      </div>
+    </div>
+
+    <!-- Contenu propre à cette page. -->
+    <div class="contenu" role="main">
+      <div class="titre" role="heading" aria-level="1">Événements</div>
+      <div class="bloc programme-semaine">
+        <div class="sous-titre" role="heading" aria-level="2">Événements hebdomadaires</div>
+        <div class="texte">Accès libre sans réservation. Réservation conseillée le week-end et pour les événements spéciaux.</div>
+
+        <!-- Chaque ligne associe un jour à son horaire ou à son activité. -->
+        <div class="planning">
+          <div>
+            <div class="jour">Mardi</div>
+            <div class="info">Soirée découverte de nouveaux jeux</div>
+          </div>
+          <div>
+            <div class="jour">Mercredi</div>
+            <div class="info">Après-midi jeux en famille</div>
+          </div>
+          <div>
+            <div class="jour">Jeudi</div>
+            <div class="info">Soirée quiz et blind test</div>
+          </div>
+          <div>
+            <div class="jour">Vendredi</div>
+            <div class="info">Soirée jeux d’ambiance</div>
+          </div>
+          <div>
+            <div class="jour">Samedi</div>
+            <div class="info">Tournois et soirées thématiques</div>
+          </div>
+          <div>
+            <div class="jour">Dimanche</div>
+            <div class="info">Rencontres entre joueurs</div>
+          </div>
+        </div>
+      </div>
+      <div class="deux-colonnes choix-date">
+        <div class="bloc">
+          <div class="sous-titre" role="heading" aria-level="2">Choisir une date</div>
+          <div class="encadre mois">
+            <div class="nom">Décembre 2026</div>
+
+            <!-- Sept cases par ligne. La première case vide décale le 1er au mardi. -->
+            <div class="calendrier">
+              <div class="lettre">L</div>
+              <div class="lettre">M</div>
+              <div class="lettre">M</div>
+              <div class="lettre">J</div>
+              <div class="lettre">V</div>
+              <div class="lettre">S</div>
+              <div class="lettre">D</div>
+              <div></div>
+              <div class="numero">1</div>
+              <div class="numero">2</div>
+              <div class="numero">3</div>
+              <a href="#programme">4</a>
+              <div class="numero">5</div>
+              <div class="numero">6</div>
+              <div class="numero">7</div>
+              <div class="numero">8</div>
+              <div class="numero">9</div>
+              <div class="numero">10</div>
+              <div class="jour-marque">11</div>
+              <div class="numero">12</div>
+              <div class="numero">13</div>
+              <div class="numero">14</div>
+              <div class="numero">15</div>
+              <div class="numero">16</div>
+              <div class="numero">17</div>
+              <div class="numero">18</div>
+              <div class="jour-marque">19</div>
+              <div class="numero">20</div>
+              <div class="numero">21</div>
+              <div class="numero">22</div>
+              <div class="numero">23</div>
+              <div class="numero">24</div>
+              <div class="numero">25</div>
+              <div class="numero">26</div>
+              <div class="numero">27</div>
+              <div class="numero">28</div>
+              <div class="jour-marque">29</div>
+              <div class="numero">30</div>
+              <div class="numero">31</div>
+            </div>
+          </div>
+        </div>
+        <div class="bloc" id="programme">
+          <div class="sous-titre" role="heading" aria-level="2">Vendredi 4 décembre</div>
+          <div class="liste-evenements">
+            <div class="evenement">
+              <div class="date">04</div>
+              <div>
+                <div class="nom">Ludo</div>
+                <div class="detail">18h00 • Infos pratiques</div>
+              </div>
+            </div>
+            <div class="evenement">
+              <div class="date">04</div>
+              <div>
+                <div class="nom">Tournoi Magic</div>
+                <div class="detail">20h00 • Infos pratiques</div>
+              </div>
+            </div>
+            <div class="evenement">
+              <div class="date">04</div>
+              <div>
+                <div class="nom">Monopoly</div>
+                <div class="detail">16h00 • Infos pratiques</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bloc" id="reservation">
+        <div class="sous-titre" role="heading" aria-level="2">Réserver</div>
+        <div class="texte">Des événements privés peuvent être organisés : anniversaires, soirées étudiantes, séminaires d'entreprise et activités de team building .Pour en savoir plus veuillez nous contacter par mail ou téléphone</div>
+
+        <!-- Chaque label associe le texte au champ. Le bouton prépare un e-mail. -->
+        <form class="formulaire-reservation" action="mailto:contact@ludimoka.example?subject=Réservation" method="post" enctype="text/plain">
+          <div class="nom">Réservation</div>
+          <div class="texte">Renseignez vos coordonnées et le créneau souhaité.</div>
+          <label>
+            Date
+            <input type="date" name="Date" required>
+          </label>
+          <label>
+            Heure
+            <input type="time" name="Heure" required>
+          </label>
+          <label>
+            Nombre de personnes
+            <input type="number" name="Nombre de personnes" min="1" placeholder="Ex. : 2" required>
+          </label>
+          <label>
+            Nom complet
+            <input type="text" name="Nom complet" placeholder="Prénom et nom" autocomplete="name" required>
+          </label>
+          <label>
+            Adresse e-mail
+            <input type="email" name="Adresse e-mail" placeholder="nom@exemple.fr" autocomplete="email" required>
+          </label>
+          <button type="submit" class="bouton">Préparer la demande par mail</button>
+        </form>
+        <a class="bouton reservation-contact" href="contact-sombre.html#reservation">Réserver via la page Contact</a>
+      </div>
+    </div>
+
+    <!-- Le signe # dans un lien mène à un endroit précis de la page. -->
+    <div class="pied">
+      <div>
+        <a href="contact-sombre.html#horaires">Horaires</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact-sombre.html#acces">Adresse</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact-sombre.html">Contact</a>
+      </div>
+      <a class="lien-mentions" href="mentions-sombre.html">Mentions légales</a>
+    </div>
+  </body>
+</html>

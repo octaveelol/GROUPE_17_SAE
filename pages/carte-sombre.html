@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carte &amp; tarifs - Ludi Moka (mode sombre)</title>
+
+    <!-- ../ remonte au dossier qui contient le CSS et les images. -->
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Les couleurs sombres remplacent les couleurs claires. -->
+    <link rel="stylesheet" href="../sombre.css">
+  </head>
+  <body>
+
+    <!-- En haut de la page, le logo ramène à l’accueil. -->
+    <div class="entete">
+      <a class="lien-accueil" href="../index-sombre.html"><img src="../assets/images/commun/logo.svg" alt=""> Ludi&nbsp;Moka</a>
+
+      <!-- Sur téléphone, cocher cette case ouvre le menu. -->
+      <input type="checkbox" id="ouvrir" aria-label="Menu de navigation" aria-controls="navigation">
+      <label class="menu-mobile" for="ouvrir">☰</label>
+
+      <!-- Les liens du menu gardent le thème actuel. -->
+      <div class="menu" role="navigation" id="navigation" aria-label="Navigation principale">
+        <a href="../index-sombre.html">Accueil</a>
+        <a href="concept-sombre.html">Notre concept</a>
+        <a href="jeux-sombre.html">Jeux &amp; activités</a>
+        <a href="evenements-sombre.html">Événements</a>
+        <a href="carte-sombre.html" aria-current="page">Carte &amp; tarifs</a>
+        <a href="contact-sombre.html">Contact &amp; accès</a>
+        <a class="bouton" href="contact-sombre.html#reservation">Réserver</a>
+
+        <!-- Ce lien ouvre la même page dans l’autre couleur. -->
+        <a class="choix-theme" href="carte.html">
+          <img src="../assets/images/commun/theme-sombre.svg" alt="Passer au mode clair">
+        </a>
+      </div>
+    </div>
+
+    <!-- Contenu propre à cette page. -->
+    <div class="contenu" role="main">
+      <div class="titre" role="heading" aria-level="1">Carte et tarifs</div>
+
+      <!-- Les deux premiers blocs sont à gauche. Le dernier occupe la droite. -->
+      <div class="grille-tarifs">
+        <div class="bloc encadre">
+          <div class="sous-titre" role="heading" aria-level="2">Accès jeux</div>
+
+          <!-- Un bloc par tarif. -->
+          <div class="liste">
+            <div>4 € / personne pour 3 h</div>
+            <div>7 € / forfait journée</div>
+            <div>19,90 € / abonnement mensuel</div>
+          </div>
+          <div class="detail">Consommations et restauration en supplément.</div>
+        </div>
+        <div class="bloc encadre boissons">
+          <div class="sous-titre" role="heading" aria-level="2">Boissons</div>
+
+          <!-- Un bloc par tarif. -->
+          <div class="liste">
+            <div>Café 2,50 €</div>
+            <div>Thé chaud 3 €</div>
+            <div>Soft 3,50 €</div>
+            <div>Chocolat chaud 4 €</div>
+            <div>Café allongé 3 €</div>
+            <div>Café décaféiné 2,50 €</div>
+            <div>Mocha 3,50 €</div>
+          </div>
+        </div>
+        <div class="bloc encadre restauration">
+          <div class="sous-titre" role="heading" aria-level="2">Petite restauration</div>
+
+          <!-- Un bloc par tarif. -->
+          <div class="liste">
+            <div>Cookie 3 €</div>
+            <div>Croque-monsieur 6 €</div>
+            <div>Planche à partager 12 €</div>
+            <div>Pâtisserie du jour 2 €</div>
+          </div>
+        </div>
+      </div>
+      <a class="bouton bouton-large" href="contact-sombre.html#reservation">Réserver</a>
+    </div>
+
+    <!-- Le signe # dans un lien mène à un endroit précis de la page. -->
+    <div class="pied">
+      <div>
+        <a href="contact-sombre.html#horaires">Horaires</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact-sombre.html#acces">Adresse</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact-sombre.html">Contact</a>
+      </div>
+      <a class="lien-mentions" href="mentions-sombre.html">Mentions légales</a>
+    </div>
+  </body>
+</html>

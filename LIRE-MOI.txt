@@ -1,0 +1,57 @@
+LUDI-MOKA • COMMENT LIRE LE CODE
+
+1. Ouvre index.html dans ton navigateur et dans ton éditeur.
+
+   Cherche la phrase « Un café, un jeu, une rencontre. ».
+   Elle se trouve dans un bloc <div class="titre">.
+   Dans style.css, cherche .titre pour retrouver sa mise en forme.
+   Le point signifie « classe ». La règle .intro .titre vise seulement
+   le titre placé dans la partie intro.
+
+2. Repère les sept balises qui servent à construire le contenu.
+
+   <div>      Regroupe du texte, des images ou d’autres blocs.
+   <a>        Ouvre la destination indiquée par href.
+   <img>      Affiche le fichier indiqué par src.
+   <form>     Regroupe les champs et les boutons d’un formulaire.
+   <label>    Indique à quoi correspond le champ.
+   <input>    Permet d’écrire, de choisir une date ou de cocher une case.
+
+   <button>   Sert à préparer le mail ou à remettre
+              les filtres à zéro.
+
+   Les six autres balises du site servent à définir
+   le document et ses réglages (html, head, meta, title, link, body).
+
+3. Lis style.css par morceaux. Utilise Ctrl + F pour trouver un mot.
+
+   .entete             Le bandeau du haut et le logo
+   .menu               Les liens de navigation
+   .contenu            La zone centrale
+   .titre              Le titre principal
+   .sous-titre         Les titres des parties
+   .texte              Les paragraphes
+   .bouton             Les boutons roses
+   .deux-colonnes      Deux blocs côte à côte
+   .jeu                Une fiche de jeu
+   .pied               Les liens en bas de page
+   @media              Les changements selon la largeur de la fenêtre
+
+4. Fais un essai.
+
+   Dans .bouton, remplace temporairement background: #d31468;
+   par background: green; puis enregistre et actualise l’accueil clair.
+   Remets ensuite la valeur de départ.
+
+   Le bouton de l’accueil sombre garde sa couleur car sombre.css est
+   chargé après style.css. Les deux pages sont reliées par un lien.
+   Un changement de texte se fait dans les deux fichiers HTML.
+
+5. Garde filtres.css pour la fin.
+
+   Les 300 jeux suivent le même modèle. Lis seulement le premier bloc
+   de jeu pour commencer. Ses attributs data indiquent quand le montrer.
+   Les règles :has() et :not() servent à filtrer la liste sans JavaScript.
+
+Les réservations ouvrent la messagerie avec une adresse fictive, comme
+dans le projet de départ. Le site fonctionne sans installation.

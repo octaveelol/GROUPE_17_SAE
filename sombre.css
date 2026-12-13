@@ -1,0 +1,62 @@
+/* Seules les pages -sombre.html chargent ce fichier après style.css.
+   Pour une même règle, la dernière couleur écrite est utilisée. */
+html {
+  background: #0d0d0d;
+  color: #f5f3fa;
+}
+
+.bouton {
+  background: #bc145e;
+}
+
+.contenu > .titre::after {
+  background: #f4529b;
+}
+
+.intro .texte, .presentation-cafe .texte, .disposition-concept .texte, .ludotheque > .texte {
+  color: #c8c2d0;
+}
+
+.page-index .grille-jeux .jeu, .plan-acces {
+  background: #212431;
+}
+
+/* Encadrés violets et bleus */
+.evenement, .valeurs > div, .heures, .grille-tarifs > .bloc, .ludotheque .jeu {
+  background: #39234e;
+  color: #f0d9ff;
+}
+
+.evenement .date, .semaine .evenement .date {
+  background: #503563;
+  color: white;
+}
+
+.valeurs > div:nth-child(even), .grille-tarifs .restauration, .programme-semaine .planning > div, .calendrier .numero {
+  background: #303a5e;
+  color: #e1e8ff;
+}
+
+.adresse, .informations, .filtres {
+  background: #172243;
+  color: #e1e8ff;
+}
+
+/* Réservations et filtres */
+.contact-reservation, .page-evenements .formulaire-reservation {
+  background: #302333;
+}
+
+.formulaire-reservation input {
+  background: #211823;
+  border: 1px solid #92778e;
+  color-scheme: dark;
+}
+
+.formulaire-reservation .bouton, .options-filtre label {
+  background: #303a5e;
+}
+
+.options-filtre input:checked + label {
+  background: #51365f;
+}

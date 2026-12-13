@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact &amp; accès - Ludi Moka</title>
+
+    <!-- ../ remonte au dossier qui contient le CSS et les images. -->
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+
+    <!-- En haut de la page, le logo ramène à l’accueil. -->
+    <div class="entete">
+      <a class="lien-accueil" href="../index.html"><img src="../assets/images/commun/logo.svg" alt=""> Ludi&nbsp;Moka</a>
+
+      <!-- Sur téléphone, cocher cette case ouvre le menu. -->
+      <input type="checkbox" id="ouvrir" aria-label="Menu de navigation" aria-controls="navigation">
+      <label class="menu-mobile" for="ouvrir">☰</label>
+
+      <!-- Les liens du menu gardent le thème actuel. -->
+      <div class="menu" role="navigation" id="navigation" aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="concept.html">Notre concept</a>
+        <a href="jeux.html">Jeux &amp; activités</a>
+        <a href="evenements.html">Événements</a>
+        <a href="carte.html">Carte &amp; tarifs</a>
+        <a href="contact.html" aria-current="page">Contact &amp; accès</a>
+        <a class="bouton" href="contact.html#reservation">Réserver</a>
+
+        <!-- Ce lien ouvre la même page dans l’autre couleur. -->
+        <a class="choix-theme" href="contact-sombre.html">
+          <img src="../assets/images/commun/theme-clair.svg" alt="Passer au mode sombre">
+        </a>
+      </div>
+    </div>
+
+    <!-- Contenu propre à cette page. -->
+    <div class="contenu" role="main">
+      <div class="titre" role="heading" aria-level="1">Contact et accès</div>
+
+      <!-- À gauche, le plan et les horaires. À droite, la réservation et les infos. -->
+      <div class="deux-colonnes colonnes-contact">
+        <div>
+          <div class="bloc" id="acces">
+            <div class="sous-titre" role="heading" aria-level="2">Nous trouver</div>
+            <a class="plan-acces" href="https://www.google.com/maps/search/?api=1&amp;query=Arras%2C%20France" aria-label="Situer Arras sur Google Maps">
+              <img src="../assets/images/contact/plan-fond.webp" alt="">
+              <img src="../assets/images/contact/plan-arras.webp" alt="Plan illustratif du centre d’Arras.">
+              <div class="ligne">Plan d’accès</div>
+            </a>
+            <div class="encadre adresse">
+              <div class="nom">Adresse du café</div>
+              <div class="coordonnees">12, rue des Ludiciens, 62000 Arras</div>
+            </div>
+          </div>
+          <div class="bloc" id="horaires">
+            <div class="sous-titre" role="heading" aria-level="2">Nos horaires</div>
+            <div class="encadre heures">
+
+              <!-- Chaque ligne associe un jour à son horaire ou à son activité. -->
+              <div class="planning">
+                <div>
+                  <div class="jour">Lundi</div>
+                  <div class="info">Fermé</div>
+                </div>
+                <div>
+                  <div class="jour">Mardi</div>
+                  <div class="info">14h00 – 22h00</div>
+                </div>
+                <div>
+                  <div class="jour">Mercredi</div>
+                  <div class="info">10h00 – 22h00</div>
+                </div>
+                <div>
+                  <div class="jour">Jeudi</div>
+                  <div class="info">14h00 – 22h00</div>
+                </div>
+                <div>
+                  <div class="jour">Vendredi</div>
+                  <div class="info">14h00 – 00h00</div>
+                </div>
+                <div>
+                  <div class="jour">Samedi</div>
+                  <div class="info">10h00 – 00h00</div>
+                </div>
+                <div>
+                  <div class="jour">Dimanche</div>
+                  <div class="info">10h00 – 20h00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bloc" id="reservation">
+            <div class="sous-titre" role="heading" aria-level="2">Réserver / Nous contacter</div>
+            <div class="encadre contact-reservation">
+
+              <!-- Chaque label associe le texte au champ. Le bouton prépare un e-mail. -->
+              <form class="formulaire-reservation" action="mailto:contact@ludimoka.example?subject=Réservation" method="post" enctype="text/plain">
+                <div class="nom">Réservation</div>
+                <div class="texte">Renseignez vos coordonnées et le créneau souhaité.</div>
+                <label>
+                  Date
+                  <input type="date" name="Date" required>
+                </label>
+                <label>
+                  Heure
+                  <input type="time" name="Heure" required>
+                </label>
+                <label>
+                  Nombre de personnes
+                  <input type="number" name="Nombre de personnes" min="1" placeholder="Ex. : 2" required>
+                </label>
+                <label>
+                  Nom complet
+                  <input type="text" name="Nom complet" placeholder="Prénom et nom" autocomplete="name" required>
+                </label>
+                <label>
+                  Adresse e-mail
+                  <input type="email" name="Adresse e-mail" placeholder="nom@exemple.fr" autocomplete="email" required>
+                </label>
+                <button type="submit" class="bouton">Préparer la demande par mail</button>
+              </form>
+              <div class="nom">Réservation par e-mail ·
+                <a href="mailto:contact@ludimoka.example">contact@ludimoka.example</a></div>
+              <div class="texte">Accès libre sans réservation. Réservation conseillée le week-end et pour les événements spéciaux.</div>
+              <a class="bouton" href="mailto:contact@ludimoka.example?subject=Réservation">Réserver par mail</a>
+              <div class="detail">La réservation sera confirmée par le café après réception de votre demande.</div>
+            </div>
+          </div>
+          <div class="bloc">
+            <div class="sous-titre" role="heading" aria-level="2">Informations pratiques</div>
+            <div class="encadre informations">
+              <div class="nom">Venir au café</div>
+              <div class="texte">Venez seul : des tables ouvertes permettent de rejoindre d’autres joueurs.</div>
+              <div class="texte">Accès libre sans réservation. Réservation conseillée le week-end et pour les événements spéciaux.</div>
+              <div class="texte">Téléphone : 01 99 00 12 34 • Instagram : @ludimoka</div>
+              <div class="detail">Facebook : Ludimoka – Café ludique</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Le signe # dans un lien mène à un endroit précis de la page. -->
+    <div class="pied">
+      <div>
+        <a href="contact.html#horaires">Horaires</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact.html#acces">Adresse</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="lien-mentions" href="mentions.html">Mentions légales</a>
+    </div>
+  </body>
+</html>

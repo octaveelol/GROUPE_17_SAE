@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil - Ludi Moka (mode sombre)</title>
+
+    <!-- style.css contient la mise en page et les couleurs claires. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Les couleurs sombres remplacent les couleurs claires. -->
+    <link rel="stylesheet" href="sombre.css">
+  </head>
+  <body class="page-index">
+
+    <!-- En haut de la page, le logo ramène à l’accueil. -->
+    <div class="entete">
+      <a class="lien-accueil" href="index-sombre.html"><img src="assets/images/commun/logo.svg" alt=""> Ludi&nbsp;Moka</a>
+
+      <!-- Sur téléphone, cocher cette case ouvre le menu. -->
+      <input type="checkbox" id="ouvrir" aria-label="Menu de navigation" aria-controls="navigation">
+      <label class="menu-mobile" for="ouvrir">☰</label>
+
+      <!-- Les liens du menu gardent le thème actuel. -->
+      <div class="menu" role="navigation" id="navigation" aria-label="Navigation principale">
+        <a href="index-sombre.html" aria-current="page">Accueil</a>
+        <a href="pages/concept-sombre.html">Notre concept</a>
+        <a href="pages/jeux-sombre.html">Jeux &amp; activités</a>
+        <a href="pages/evenements-sombre.html">Événements</a>
+        <a href="pages/carte-sombre.html">Carte &amp; tarifs</a>
+        <a href="pages/contact-sombre.html">Contact &amp; accès</a>
+        <a class="bouton" href="pages/contact-sombre.html#reservation">Réserver</a>
+
+        <!-- Ce lien ouvre la même page dans l’autre couleur. -->
+        <a class="choix-theme" href="index.html">
+          <img src="assets/images/commun/theme-sombre.svg" alt="Passer au mode clair">
+        </a>
+      </div>
+    </div>
+
+    <!-- Contenu propre à cette page. -->
+    <div class="contenu" role="main">
+
+      <!-- La classe intro règle le titre. La classe deux-colonnes place la photo à droite. -->
+      <div class="bloc intro deux-colonnes">
+        <div>
+          <div class="titre" role="heading" aria-level="1">Un café, un jeu, une rencontre.</div>
+          <div class="texte">Un lieu chaleureux pour se retrouver, découvrir des jeux de société et partager de bons moments loin des écrans.</div>
+          <a class="bouton bouton-large" href="pages/contact-sombre.html#reservation">Réserver une table</a>
+        </div>
+        <img src="assets/images/accueil/accueil.webp" alt="Des amis jouent autour d’une table au café.">
+      </div>
+      <div class="bloc">
+        <div class="titre-semaine" role="heading" aria-level="2">Cette semaine au café</div>
+        <div class="deux-colonnes semaine">
+          <div class="evenement">
+            <div class="date">04</div>
+            <div>
+              <div class="nom">Quiz et blind test</div>
+              <div class="detail">Tous les jeudis</div>
+            </div>
+          </div>
+          <div class="evenement">
+            <div class="date">11</div>
+            <div>
+              <div class="nom">Tournois et soirées thématiques</div>
+              <div class="detail">Tous les samedis</div>
+            </div>
+          </div>
+        </div>
+        <div class="action-semaine">
+          <a class="bouton" href="pages/evenements-sombre.html">Tous les événements</a>
+        </div>
+      </div>
+      <div class="bloc">
+        <div class="sous-titre" role="heading" aria-level="2"><a href="pages/jeux-sombre.html">Nos jeux</a></div>
+
+        <!-- Chaque bloc jeu contient une image et les informations du jeu. -->
+        <div class="grille-jeux">
+          <div class="jeu">
+            <img src="assets/images/accueil/monopoly.webp" alt="">
+            <div class="nom">Monopoly</div>
+            <div class="detail">Stratégie</div>
+          </div>
+          <div class="jeu masque-mobile">
+            <img src="assets/images/accueil/ludo.webp" alt="">
+            <div class="nom">Ludo</div>
+            <div class="detail">Ambiance</div>
+          </div>
+          <div class="jeu masque-mobile">
+            <img src="assets/images/accueil/echecs.webp" alt="">
+            <div class="nom">Échecs</div>
+            <div class="detail">Stratégie</div>
+          </div>
+          <div class="jeu">
+            <img src="assets/images/accueil/uno.webp" alt="">
+            <div class="nom">Uno</div>
+            <div class="detail">Cartes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Les gagnants et la présentation du café apparaissent côte à côte. -->
+      <div class="bloc deux-colonnes presentation-cafe">
+        <div>
+          <div class="sous-titre" role="heading" aria-level="2">Nos gagnants<div class="ligne masque-mobile"> de la semaine</div></div>
+          <div class="gagnants">
+            <img src="assets/images/accueil/gagnants.webp" alt="Les gagnants réunis autour du plateau de jeu.">
+            <div class="gras">Bravo à eux !</div>
+          </div>
+        </div>
+        <div>
+          <div class="sous-titre" role="heading" aria-level="2">Notre concept</div>
+          <div class="texte">Ludimoka est un café ludique chaleureux et accessible à tous. Découvrez des jeux variés, des événements réguliers et une restauration privilégiant les produits locaux.</div>
+          <a class="bouton bouton-large" href="pages/concept-sombre.html">Découvrir le café</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Le signe # dans un lien mène à un endroit précis de la page. -->
+    <div class="pied">
+      <div>
+        <a href="pages/contact-sombre.html#horaires">Horaires</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="pages/contact-sombre.html#acces">Adresse</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="pages/contact-sombre.html">Contact</a>
+      </div>
+      <a class="lien-mentions" href="pages/mentions-sombre.html">Mentions légales</a>
+    </div>
+  </body>
+</html>

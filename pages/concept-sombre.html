@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notre concept - Ludi Moka (mode sombre)</title>
+
+    <!-- ../ remonte au dossier qui contient le CSS et les images. -->
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Les couleurs sombres remplacent les couleurs claires. -->
+    <link rel="stylesheet" href="../sombre.css">
+  </head>
+  <body>
+
+    <!-- En haut de la page, le logo ramène à l’accueil. -->
+    <div class="entete">
+      <a class="lien-accueil" href="../index-sombre.html"><img src="../assets/images/commun/logo.svg" alt=""> Ludi&nbsp;Moka</a>
+
+      <!-- Sur téléphone, cocher cette case ouvre le menu. -->
+      <input type="checkbox" id="ouvrir" aria-label="Menu de navigation" aria-controls="navigation">
+      <label class="menu-mobile" for="ouvrir">☰</label>
+
+      <!-- Les liens du menu gardent le thème actuel. -->
+      <div class="menu" role="navigation" id="navigation" aria-label="Navigation principale">
+        <a href="../index-sombre.html">Accueil</a>
+        <a href="concept-sombre.html" aria-current="page">Notre concept</a>
+        <a href="jeux-sombre.html">Jeux &amp; activités</a>
+        <a href="evenements-sombre.html">Événements</a>
+        <a href="carte-sombre.html">Carte &amp; tarifs</a>
+        <a href="contact-sombre.html">Contact &amp; accès</a>
+        <a class="bouton" href="contact-sombre.html#reservation">Réserver</a>
+
+        <!-- Ce lien ouvre la même page dans l’autre couleur. -->
+        <a class="choix-theme" href="concept.html">
+          <img src="../assets/images/commun/theme-sombre.svg" alt="Passer au mode clair">
+        </a>
+      </div>
+    </div>
+
+    <!-- Contenu propre à cette page. -->
+    <div class="contenu" role="main">
+      <div class="titre" role="heading" aria-level="1">Notre concept</div>
+
+      <!-- Les blocs suivent l’ordre de lecture, de gauche à droite. -->
+      <div class="deux-colonnes disposition-concept">
+        <img src="../assets/images/concept/histoire.webp" alt="L’intérieur du café ludique.">
+        <div class="bloc">
+          <div class="sous-titre" role="heading" aria-level="2">Notre histoire</div>
+          <div class="texte">Passionné de jeux de société, Dany Capitaine a souhaité créer un lieu où chacun peut se retrouver et partager de bons moments loin des écrans. Ludimoka est né de l’envie de réunir deux univers : le café et les jeux de société, pour faciliter les rencontres autour d’une activité ludique.</div>
+        </div>
+        <div class="bloc ambiance">
+          <div class="sous-titre" role="heading" aria-level="2">Notre ambiance</div>
+          <img src="../assets/images/concept/ambiance.webp" alt="Une partie de jeu autour de cafés.">
+        </div>
+        <div class="bloc">
+          <div class="sous-titre" role="heading" aria-level="2">Nos valeurs</div>
+          <div class="valeurs">
+            <div>Convivialité</div>
+            <div>Partage</div>
+            <div>Inclusion</div>
+            <div>Découverte</div>
+            <div>L’esprit d’équipe</div>
+            <div>La déconnexion numérique</div>
+          </div>
+        </div>
+        <div class="bloc">
+          <div class="sous-titre" role="heading" aria-level="2">Peut-on venir seul ?</div>
+          <div class="texte">Il est tout à fait possible de venir seul : des tables ouvertes permettent de rejoindre d’autres joueurs. Des animateurs sont présents pour conseiller, expliquer les règles et faciliter les rencontres.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Le signe # dans un lien mène à un endroit précis de la page. -->
+    <div class="pied">
+      <div>
+        <a href="contact-sombre.html#horaires">Horaires</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact-sombre.html#acces">Adresse</a> <div class="ligne" aria-hidden="true">•</div>
+        <a href="contact-sombre.html">Contact</a>
+      </div>
+      <a class="lien-mentions" href="mentions-sombre.html">Mentions légales</a>
+    </div>
+  </body>
+</html>
