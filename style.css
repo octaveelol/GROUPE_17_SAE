@@ -376,6 +376,15 @@ a:hover {
   font-weight: 400;
 }
 
+/* Sur iPhone, inclure les bordures et les marges internes dans la largeur. */
+.formulaire-reservation input[type="date"],
+.formulaire-reservation input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
 .formulaire-reservation .nom, .formulaire-reservation .texte {
   max-width: none;
   margin: 0 0 2px;
