@@ -77,30 +77,26 @@
   counter-increment: jeux-visibles;
 }
 
-/* :has() vérifie le choix coché. :not() cible les jeux à cacher.
-   Par exemple, la première ligne cache les jeux sans 6 dans data-age. */
-/* Les quatre groupes ci-dessous suivent le même ordre que le formulaire.
-   Le symbole ~= cherche une valeur dans une liste, par exemple 6 dans "6 10 16". */
-.ludotheque:has(#filtre-age-6:checked) .jeu:not([data-age~="6"]),
-.ludotheque:has(#filtre-age-10:checked) .jeu:not([data-age~="10"]),
-.ludotheque:has(#filtre-age-16:checked) .jeu:not([data-age~="16"]),
+/* Exemple : si le filtre 6 ans est coché, cacher les jeux sans la classe age-6. */
+.ludotheque:has(#filtre-age-6:checked) .jeu:not(.age-6),
+.ludotheque:has(#filtre-age-10:checked) .jeu:not(.age-10),
+.ludotheque:has(#filtre-age-16:checked) .jeu:not(.age-16),
 
-.ludotheque:has(#filtre-joueurs-1-2:checked) .jeu:not([data-joueurs~="1-2"]),
-.ludotheque:has(#filtre-joueurs-2-4:checked) .jeu:not([data-joueurs~="2-4"]),
-.ludotheque:has(#filtre-joueurs-6:checked) .jeu:not([data-joueurs~="6"]),
+.ludotheque:has(#filtre-joueurs-1-2:checked) .jeu:not(.joueurs-1-2),
+.ludotheque:has(#filtre-joueurs-2-4:checked) .jeu:not(.joueurs-2-4),
+.ludotheque:has(#filtre-joueurs-6:checked) .jeu:not(.joueurs-6),
 
-.ludotheque:has(#filtre-duree-courte:checked) .jeu:not([data-duree="courte"]),
-.ludotheque:has(#filtre-duree-moyenne:checked) .jeu:not([data-duree="moyenne"]),
-.ludotheque:has(#filtre-duree-longue:checked) .jeu:not([data-duree="longue"]),
+.ludotheque:has(#filtre-duree-courte:checked) .jeu:not(.duree-courte),
+.ludotheque:has(#filtre-duree-moyenne:checked) .jeu:not(.duree-moyenne),
+.ludotheque:has(#filtre-duree-longue:checked) .jeu:not(.duree-longue),
 
-.ludotheque:has(#filtre-difficulte-facile:checked) .jeu:not([data-difficulte="facile"]),
-.ludotheque:has(#filtre-difficulte-moyen:checked) .jeu:not([data-difficulte="moyen"]),
-.ludotheque:has(#filtre-difficulte-expert:checked) .jeu:not([data-difficulte="expert"]) {
+.ludotheque:has(#filtre-difficulte-facile:checked) .jeu:not(.difficulte-facile),
+.ludotheque:has(#filtre-difficulte-moyen:checked) .jeu:not(.difficulte-moyen),
+.ludotheque:has(#filtre-difficulte-expert:checked) .jeu:not(.difficulte-expert) {
   display: none;
 }
 
 .resultat-jeux {
-  display: none;
   /* Le résultat va de la première à la dernière colonne. */
   grid-area: auto / 1 / auto / -1;
   margin: 0;
@@ -109,11 +105,6 @@
 
 .resultat-jeux::after {
   content: counter(jeux-visibles);
-}
-
-/* Affiche le total seulement si un filtre a été choisi. */
-.filtres:has(input:checked:not([id$="-tous"], [id$="-toutes"])) + .grille-jeux .resultat-jeux {
-  display: block;
 }
 
 @media (max-width: 750px) {

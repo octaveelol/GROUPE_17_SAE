@@ -34,11 +34,6 @@ html {
 body {
   margin: auto;
   max-width: 1440px;
-  /* Au minimum, la page remplit la hauteur de la fenêtre. */
-  min-height: 100vh;
-  /* column empile les éléments de haut en bas. */
-  display: flex;
-  flex-flow: column;
 }
 
 /* Une classe commence par un point. Elle peut servir sur plusieurs pages. */
@@ -79,8 +74,6 @@ body {
 }
 
 .entete {
-  position: relative;
-  z-index: 1;
   min-height: 76px;
   padding: 6px 20px;
 }
@@ -98,7 +91,8 @@ body {
 }
 
 .menu {
-  flex: 1;
+  width: 80%;
+  font-size: 15px;
 }
 
 a {
@@ -111,10 +105,6 @@ a {
 
 a:hover {
   text-decoration: underline;
-}
-
-.menu {
-  font-size: 15px;
 }
 
 [aria-current], .bouton, .titre, .sous-titre {
@@ -136,9 +126,8 @@ a:hover {
   padding: 16px 14px;
 }
 
-/* Le contenu prend la place libre entre le menu et le pied de page. */
+/* Contenu principal */
 .contenu {
-  flex: 1;
   padding: 44px 4% 60px;
 }
 
@@ -351,8 +340,7 @@ a:hover {
 
 /* Les champs du formulaire sont placés les uns sous les autres. */
 .formulaire-reservation {
-  display: flex;
-  flex-flow: column;
+  display: grid;
   gap: 10px;
 }
 
@@ -373,16 +361,6 @@ a:hover {
   font-family: inherit;
   font-size: inherit;
   line-height: inherit;
-  font-weight: 400;
-}
-
-/* Sur iPhone, inclure les bordures et les marges internes dans la largeur. */
-.formulaire-reservation input[type="date"],
-.formulaire-reservation input[type="time"] {
-  -webkit-appearance: none;
-  appearance: none;
-  box-sizing: border-box;
-  max-width: 100%;
 }
 
 .formulaire-reservation .nom, .formulaire-reservation .texte {
@@ -448,7 +426,7 @@ a:hover {
   background: transparent;
 }
 
-.intro .texte, .presentation-cafe .texte {
+.intro .texte, .presentation-cafe .texte, .disposition-concept .texte {
   color: #5c5c5c;
 }
 
@@ -456,10 +434,6 @@ a:hover {
 .disposition-concept {
   align-items: start;
   gap: 32px;
-}
-
-.disposition-concept .texte {
-  color: #5c5c5c;
 }
 
 .valeurs > div {
@@ -494,10 +468,6 @@ a:hover {
 .grille-tarifs .detail {
   display: block;
   margin: 10px 0 0;
-}
-
-.boissons .liste {
-  columns: 2;
 }
 
 /* Contact */
@@ -631,12 +601,10 @@ a:hover {
 }
 
 .choix-date > .bloc {
-  display: flex;
-  flex-flow: column;
+  display: grid;
 }
 
 .mois {
-  flex: 1;
   background: #172243;
   color: white;
   padding: 16px;
@@ -719,11 +687,7 @@ a:hover {
   text-decoration: underline;
 }
 
-.ludotheque .categorie {
-  display: flex;
-  flex-flow: wrap;
-  justify-content: space-between;
-  gap: 2px 6px;
+.categorie {
   font-size: 13px;
   font-weight: 800;
   margin: 12px 4px 6px;
@@ -753,20 +717,24 @@ a:hover {
     outline: 3px solid #f72585;
   }
 
+  .entete {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  /* Le menu ouvert prend toute la ligne sous le logo. */
   .menu {
     display: none;
-    position: absolute;
-    inset: 100% 0 auto auto;
-    width: 260px;
-    background: #172243;
-    flex-flow: column;
-    padding: 18px;
-    border-radius: 12px;
+    grid-area: 2 / 1 / 3 / 3;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
   }
 
   /* Si la case est cochée, on montre le menu qui la suit. */
   #ouvrir:checked ~ .menu {
-    display: flex;
+    display: grid;
+    justify-content: center;
   }
 
   .menu .bouton {
@@ -864,9 +832,5 @@ a:hover {
 @media (max-width: 540px) {
   .ludotheque .grille-jeux {
     grid-template-columns: 1fr;
-  }
-
-  .boissons .liste {
-    columns: 1;
   }
 }

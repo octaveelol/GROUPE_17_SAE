@@ -50,7 +50,9 @@ LUDI-MOKA • COMMENT LIRE LE CODE
 5. Garde filtres.css pour la fin.
 
    Les 300 jeux suivent le même modèle. Lis seulement le premier bloc
-   de jeu pour commencer. Ses attributs data indiquent quand le montrer.
+   de jeu pour commencer. Ses classes indiquent quand le montrer.
+   Exemple : age-6 indique que le jeu convient au filtre 6 ans.
+   Le compteur reste visible même quand tous les jeux sont affichés.
    Les règles :has() et :not() servent à filtrer la liste sans JavaScript.
 
 Les réservations ouvrent la messagerie avec une adresse fictive, comme
